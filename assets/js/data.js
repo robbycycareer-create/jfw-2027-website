@@ -292,12 +292,20 @@ window.JFW = {
     "director": "Markus Schleinzer",
     "dbio": "Lahir di Wina, Schleinzer memulai karier sebagai casting director dan telah terlibat dalam lebih dari 60 produksi bersama pembuat film seperti Michael Haneke, Ulrich Seidl, dan Shirin Neshat. Dengan kepekaan tajam terhadap akting dan dinamika kekuasaan, ia memulai debut penyutradaraannya melalui Michael, yang tayang perdana di kompetisi Cannes Film Festival 2011. Rose (2026) merupakan film panjang ketiganya.",
     "dphoto": "https://jakartafilmweek.com/wp-content/uploads/2026/10/Editeur-image-1080x1350-45-240x300.jpg",
+    "trailer": "https://www.youtube.com/watch?v=KrmkNoxS6t4",
     "poster": "https://jakartafilmweek.com/wp-content/uploads/2026/10/Rose-scaled.jpg",
     "stills": [
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/001.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/002.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/004.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/003.jpg"
+    ],
+    "kw": [
+     "women",
+     "identity",
+     "justice",
+     "gender",
+     "oppressive norms"
     ]
    },
    {
@@ -317,11 +325,24 @@ window.JFW = {
     "director": "Abdallah Alkhatib",
     "dbio": "Abdallah Alkhatib lahir di Damaskus pada 1989. Ia menempuh pendidikan sosiologi di University of Damascus dan kini melanjutkan studi pekerjaan sosial di Jerman, tempat ia tinggal dan bekerja sebagai penulis, peneliti sosial, dan pembuat film. Pada 2014, Greenpeace Magazine di Jerman menobatkannya sebagai “Peace Maker of the Year”, dan pada 2016 ia menerima Swedish Human Rights Award. Abdallah menyutradarai film dokumenter panjang pertamanya, Little Palestine, yang meraih berbagai penghargaan di festival film internasional. Pada 2023, ia menyelesaikan film fiksi pendek pertamanya, Sokrania. Saat ini, ia tengah menyelesaikan tahap pascaproduksi film panjang keduanya, CHRONICLES FROM THE SIEGE.",
     "dphoto": "https://jakartafilmweek.com/wp-content/uploads/2026/10/Abdallah-Alkhatib_Réalisateur-Salome-Chabert-300x300.jpg",
+    "trailer": "https://www.youtube.com/watch?v=X0h04OkhrzM",
     "poster": "https://jakartafilmweek.com/wp-content/uploads/2026/10/POSTERCHRONICLESFROMTHESIEG2026-Salome-Chabert-scaled.jpg",
     "stills": [
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Still-CFTS-Salome-Chabert.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/ISSAAD_Film_Productions©_Nadeem-Rimawi-Salome-Chabert.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/ISSAAD_Film_Productions©_Wassim-Fedriche-Salome-Chabert.png"
+    ],
+    "kw": [
+     "war",
+     "social/political repression",
+     "humanity"
+    ],
+    "cw": [
+     "Traumatic Themes"
+    ],
+    "moods": [
+     "tegang",
+     "sejarah"
     ]
    },
    {
@@ -341,10 +362,26 @@ window.JFW = {
     "director": "Jane Schoenbrun",
     "dbio": "Jane Flannery Schoenbrun (lahir 5 Februari 1987) adalah pembuat film asal Amerika Serikat yang dikenal melalui film-filmnya, seperti We’re All Going to the World’s Fair, I Saw the TV Glow, dan Teenage Sex and Death at Camp Miasma. Dibesarkan di Brooklyn, New York, karya Schoenbrun dikenal lewat pendekatannya yang melampaui batas genre horor, sekaligus mengeksplorasi tema seks dan gender serta hubungan anak muda dengan media.",
     "dphoto": "https://jakartafilmweek.com/wp-content/uploads/2026/10/1-JaneSchoenbrun_©Mila_Matveeva-231x300.jpg",
+    "trailer": "https://www.youtube.com/watch?v=FhTEus8U9fI",
     "poster": "https://jakartafilmweek.com/wp-content/uploads/2026/10/CM_Key-Art_EN-GLOBAL_DIGI_OS_ComingSoon-scaled.jpg",
     "stills": [
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/CampMiasma_Still_1_©MUBI-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/CampMiasma_Still_2_©MUBI.jpg"
+    ],
+    "kw": [
+     "women",
+     "satire",
+     "cinema/filmmaking",
+     "sexuality"
+    ],
+    "cw": [
+     "Blood",
+     "Gore/Torture",
+     "Sex Scene"
+    ],
+    "moods": [
+     "ketawa",
+     "tegang"
     ]
    },
    {
@@ -429,6 +466,9 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/3.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/4.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/5.png"
+    ],
+    "moods": [
+     "keluarga"
     ]
    },
    {
@@ -447,6 +487,7 @@ window.JFW = {
     "director": "Priscilla Kellen",
     "dbio": "Priscilla Kellen adalah sutradara dan seniman yang berkarya di bidang film, televisi, dan ilustrasi. Ia memulai debutnya sebagai sutradara film panjang lewat Papaya, setelah sebelumnya menyutradarai serial televisi Vivi Viravento (Discovery Kids / Mixer / TV Cultura, 2017). Lulusan Desain Grafis dari Unesp, Priscilla memiliki kepekaan visual yang kuat serta pengalaman dalam desain, animasi, dan ilustrasi untuk film dan penerbitan. Ia pernah menjadi asisten animasi untuk film panjang Garoto Cósmico (Alê Abreu, 2007), serta Koordinator Artistik dan Asisten Sutradara untuk film pemenang penghargaan The Boy and the World (Alê Abreu, 2013), yang masuk nominasi Academy Award untuk Best Animated Feature pada 2016.",
     "dphoto": "https://jakartafilmweek.com/wp-content/uploads/2026/10/Papaya_Director_Priscilla-Kellen_photo-300x300.jpg",
+    "trailer": "https://www.youtube.com/watch?v=1IbY-RwgD5g",
     "poster": "https://jakartafilmweek.com/wp-content/uploads/2026/10/Papaya.jpg",
     "stills": [
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Papaya-stills5_300dpi.png",
@@ -454,6 +495,10 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Papaya-stills_300dpi.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Papaya-stills3_300dpi.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Papaya-stills6_300dpi.png"
+    ],
+    "moods": [
+     "galau",
+     "keluarga"
     ]
    },
    {
@@ -477,6 +522,21 @@ window.JFW = {
     "stills": [
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Blok-M-Bakal-Lokasi-Mejeng-1024x576-1.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/1bed102b4daf4801b97b6a1e02cb21f4.png"
+    ],
+    "kw": [
+     "coming of age",
+     "friendship",
+     "urban",
+     "family",
+     "gender",
+     "class"
+    ],
+    "cw": [
+     "Sex Scene"
+    ],
+    "moods": [
+     "galau",
+     "sejarah"
     ],
     "j500": "1980-an"
    },
@@ -502,6 +562,22 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/videoframe_117307.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/videoframe_218607.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/videoframe_100103.png"
+    ],
+    "kw": [
+     "love/romance",
+     "community",
+     "urban",
+     "family",
+     "friendship"
+    ],
+    "cw": [
+     "Violence",
+     "Sex Scene"
+    ],
+    "moods": [
+     "ketawa",
+     "galau",
+     "sejarah"
     ],
     "j500": "1980-an"
    },
@@ -530,6 +606,10 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Tinah-Buys-Cigarettes-still-photo-2.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Tinah-Buys-Cigarettes-still-photo-5-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Tinah-Buys-Cigarettes-still-photo-4.png"
+    ],
+    "moods": [
+     "ketawa",
+     "tegang"
     ]
    },
    {
@@ -557,6 +637,10 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still-5-scaled.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still-1.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still-2.jpg"
+    ],
+    "moods": [
+     "galau",
+     "sejarah"
     ],
     "j500": "Sekarang"
    },
@@ -589,6 +673,9 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/7.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/8.jpg"
     ],
+    "moods": [
+     "ketawa"
+    ],
     "tmdb": 1480780
    },
    {
@@ -614,6 +701,10 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still-Photo-3-1-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still-Photo-1-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still-photo-2-2-scaled.jpg"
+    ],
+    "moods": [
+     "tegang",
+     "sejarah"
     ],
     "j500": "Sekarang"
    },
@@ -643,6 +734,9 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/THK_PREVIEW-04_STILLS_1.31.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/THK_PREVIEW-04_STILLS_1.41.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/THK_PREVIEW-04_STILLS_1.54.png"
+    ],
+    "moods": [
+     "ketawa"
     ]
    },
    {
@@ -667,6 +761,9 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/DoC-3.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/DoC-1.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/DoC-2.png"
+    ],
+    "moods": [
+     "sejarah"
     ]
    },
    {
@@ -696,6 +793,9 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still-2025-05-19-171629_2.112.1.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still-2025-05-19-171637_5.1.1.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still-2025-05-19-171919_2.25.1.png"
+    ],
+    "moods": [
+     "sejarah"
     ]
    },
    {
@@ -749,6 +849,9 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2025/10/stacy-still3-Cinema-World.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2025/10/stacy-still4-Cinema-World.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2025/10/stacy-still5-Cinema-World.jpg"
+    ],
+    "moods": [
+     "keluarga"
     ]
    },
    {
@@ -826,6 +929,14 @@ window.JFW = {
     "dphoto": "https://jakartafilmweek.com/wp-content/uploads/2026/10/Mario-Martone-300x200.jpg",
     "stills": [
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/1-1-scaled.jpg"
+    ],
+    "kw": [
+     "family",
+     "loneliness",
+     "aging"
+    ],
+    "moods": [
+     "tegang"
     ]
    },
    {
@@ -851,6 +962,20 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/MV5BZjFiOTQ5ZDgtYjYzMi00OTgwLTkyYjYtNTIzMTkyY2Y4YWIyXkEyXkFqcGc@._V1_-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/The-Forbidden-City.webp",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/MV5BODVhNTZjMTYtMDU3MC00MDU4LTg1ZjQtMWFlYWMyZTQ4NjRjXkEyXkFqcGc@._V1_.jpg"
+    ],
+    "kw": [
+     "martial arts",
+     "family",
+     "romance",
+     "revenge",
+     "crime"
+    ],
+    "cw": [
+     "Violence",
+     "Nudity"
+    ],
+    "moods": [
+     "tegang"
     ]
    },
    {
@@ -918,6 +1043,9 @@ window.JFW = {
     "stills": [
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Copy-of-DSC06565-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/1.1-scaled.jpg"
+    ],
+    "moods": [
+     "ketawa"
     ]
    },
    {
@@ -963,6 +1091,15 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Still-Holy-Crowd-1-KawanKawan-Media.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Still-Holy-Crowd-2-KawanKawan-Media.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Still-Holy-Crowd-3-KawanKawan-Media.png"
+    ],
+    "kw": [
+     "death",
+     "spirituality",
+     "social commentary",
+     "healing"
+    ],
+    "moods": [
+     "galau"
     ]
    },
    {
@@ -987,6 +1124,16 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Still-Original-Wound-1-KawanKawan-Media-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Still-Original-Wound-2-KawanKawan-Media.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Still-Original-Wound-3-KawanKawan-Media.png"
+    ],
+    "kw": [
+     "memories",
+     "family",
+     "siblinghood",
+     "grief",
+     "generational trauma"
+    ],
+    "moods": [
+     "galau"
     ]
    },
    {
@@ -1009,6 +1156,16 @@ window.JFW = {
     "poster": "https://jakartafilmweek.com/wp-content/uploads/2026/10/Amazing-Fantastic-Extraordinary-People-scaled.jpg",
     "stills": [
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/10.png"
+    ],
+    "kw": [
+     "social commentary",
+     "satire",
+     "debt",
+     "economy"
+    ],
+    "moods": [
+     "ketawa",
+     "tegang"
     ]
    },
    {
@@ -1033,6 +1190,15 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/BULAN-STILL_1.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/BULAN-STILL_2.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/BULAN-STILL_4.jpg"
+    ],
+    "kw": [
+     "women",
+     "culture",
+     "migration",
+     "urban"
+    ],
+    "moods": [
+     "sejarah"
     ]
    },
    {
@@ -1098,6 +1264,16 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/EL-ASPIRANTE-03-Conflictivos-Productions-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/EL-ASPIRANTE-04-Conflictivos-Productions-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/EL-ASPIRANTE-04-Conflictivos-Productions-1-scaled.jpg"
+    ],
+    "kw": [
+     "dystopian",
+     "work/labour"
+    ],
+    "cw": [
+     "violence"
+    ],
+    "moods": [
+     "tegang"
     ]
    },
    {
@@ -1126,6 +1302,20 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/AVoixBasse_00179245_S©LeylaBouzid-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/AVoixBasse_00215448_SB©LeylaBouzid-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/AVoixBasse_00220094R©LeylaBouzid-scaled.jpg"
+    ],
+    "kw": [
+     "love/romance",
+     "gender",
+     "sexuality",
+     "family",
+     "grief"
+    ],
+    "cw": [
+     "Sex Scene",
+     "Intimacy"
+    ],
+    "moods": [
+     "galau"
     ]
    },
    {
@@ -1150,6 +1340,17 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Callum-Turner.-Photo-credit-Felix-Dickinson-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Riley-Keough-Lukas-Gage-Callum-Turner.-Photo-credit-Felix-Dickinson-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Pamela-Anderson.-Photo-credit-Felix-Dickinson-scaled.jpg"
+    ],
+    "kw": [
+     "family",
+     "satire"
+    ],
+    "cw": [
+     "Violence"
+    ],
+    "moods": [
+     "ketawa",
+     "galau"
     ]
    },
    {
@@ -1176,6 +1377,18 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/3-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/4-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/5-scaled.jpg"
+    ],
+    "kw": [
+     "crime/investigation",
+     "family",
+     "mother son relationship"
+    ],
+    "cw": [
+     "Suicide"
+    ],
+    "moods": [
+     "galau",
+     "tegang"
     ]
    },
    {
@@ -1203,6 +1416,15 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Mizas-beach-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/xyza-boat-2-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/TATB-Foot-washing.jpg"
+    ],
+    "kw": [
+     "icon/figure",
+     "gender",
+     "sexuality",
+     "activism"
+    ],
+    "moods": [
+     "sejarah"
     ]
    },
    {
@@ -1227,6 +1449,22 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/STILLS-1.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/STILLS-2.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/STILLS-3.jpg"
+    ],
+    "kw": [
+     "women",
+     "sisterhood",
+     "revenge",
+     "supernatural",
+     "justice"
+    ],
+    "cw": [
+     "Rape",
+     "Abuse",
+     "Flashing Image"
+    ],
+    "moods": [
+     "galau",
+     "tegang"
     ]
    },
    {
@@ -1250,6 +1488,9 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/STILL1_NUCLEARBOY_JORENMOLTER-Eva-Dullaart-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/STILL3_NUCLEARBOY_JORENMOLTER-Eva-Dullaart-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/STILL2_NUCLEARBOY_JORENMOLTER-Eva-Dullaart-scaled.jpg"
+    ],
+    "moods": [
+     "galau"
     ]
    },
    {
@@ -1277,6 +1518,9 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Forza-Image-4.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Forza-Image-3.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Forza-Image-2.webp"
+    ],
+    "moods": [
+     "keluarga"
     ]
    },
    {
@@ -1305,6 +1549,17 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/TOGEL_3.106.1-scaled.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/TOGEL_1.882.1-scaled.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/TOGEL_1.795.1-scaled.png"
+    ],
+    "kw": [
+     "family",
+     "friendship",
+     "urban",
+     "debt",
+     "social commentary"
+    ],
+    "moods": [
+     "ketawa",
+     "tegang"
     ]
    },
    {
@@ -1329,6 +1584,17 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/BANDIT.00_51_41_06.Still276-Ursula-Dara-Ferrari.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/BANDIT.00_21_09_05.Still163-Ursula-Dara-Ferrari.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/BANDIT.00_16_20_20.Still138-Ursula-Dara-Ferrari.jpg"
+    ],
+    "kw": [
+     "men",
+     "family",
+     "brotherhood"
+    ],
+    "cw": [
+     "Violence"
+    ],
+    "moods": [
+     "tegang"
     ]
    },
    {
@@ -1358,6 +1624,19 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/THE-DATING-MENU_STILL_6-scaled.jpeg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/THE-DATING-MENU_STILL_5.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/THE-DATING-MENU_STILL_4-scaled.png"
+    ],
+    "kw": [
+     "men",
+     "food",
+     "love/romance",
+     "self-discovery",
+     "identity"
+    ],
+    "cw": [
+     "Intimacy"
+    ],
+    "moods": [
+     "galau"
     ]
    },
    {
@@ -1380,6 +1659,11 @@ window.JFW = {
     "stills": [
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/MV5BMTMxNzMwNTM2M15BMl5BanBnXkFtZTcwMzY2NTI3Ng@@._V1_.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/lion-king-1200-1200-675-675-crop-000000.jpg"
+    ],
+    "moods": [
+     "ketawa",
+     "galau",
+     "sejarah"
     ]
    },
    {
@@ -1404,6 +1688,10 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/ccst-5.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/ccst-4.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/ccst-2.jpg"
+    ],
+    "moods": [
+     "ketawa",
+     "sejarah"
     ]
    },
    {
@@ -1431,6 +1719,16 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/lu89i5hR38ja65VHra7KWdvSiw5.webp",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/NKwWDdS8rNANYSSJHfM4J8mHOR-Large.jpeg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/pDwzjTyCEPsdVWA6iAQXNY7uFBR.jpeg"
+    ],
+    "kw": [
+     "men",
+     "work/labour",
+     "friendship",
+     "social commentary",
+     "technology"
+    ],
+    "moods": [
+     "ketawa"
     ]
    },
    {
@@ -1455,6 +1753,16 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Donkey_Princess_Bendita_Film_Sales_01.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Donkey_Princess_Bendita_Film_Sales_03.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Donkey_Princess_Bendita_Film_Sales_02.jpg"
+    ],
+    "kw": [
+     "love/romance",
+     "gender",
+     "self-discovery",
+     "father daughter relationship",
+     "tale"
+    ],
+    "moods": [
+     "galau"
     ]
    },
    {
@@ -1482,6 +1790,20 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/MIAP_241015_SD7_4977-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/MIAP_241011_SD5_4061-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/MIAP_241010_SD4_3377-scaled.jpg"
+    ],
+    "kw": [
+     "extraterrestrial",
+     "gender",
+     "sexuality"
+    ],
+    "cw": [
+     "Disturbing Pictures",
+     "Birth Scene",
+     "Nudity"
+    ],
+    "moods": [
+     "ketawa",
+     "tegang"
     ]
    },
    {
@@ -1506,6 +1828,14 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Travelling_Ce-quon-laisse-derriere_2025_Still-01_WEB-Pierre-Brouillette-Hamelin-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Travelling_Ce-quon-laisse-derriere_2025_Still-02_WEB-Pierre-Brouillette-Hamelin-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Travelling_Ce-quon-laisse-derriere_2025_Still-03_WEB-Pierre-Brouillette-Hamelin-scaled.jpg"
+    ],
+    "kw": [
+     "men",
+     "memories",
+     "mature"
+    ],
+    "moods": [
+     "tegang"
     ]
    },
    {
@@ -1530,6 +1860,17 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/LCDT-C-LES_ASTRONAUTES-GIRELLE_1-Pentacle-Films.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/LCDT-C-LES_ASTRONAUTES-GIRELLE_2-Pentacle-Films.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/LCDT-C-LES_ASTRONAUTES-GIRELLE_3-Pentacle-Films.png"
+    ],
+    "kw": [
+     "women",
+     "sport",
+     "memories",
+     "sisterhood",
+     "slice of life"
+    ],
+    "moods": [
+     "ketawa",
+     "galau"
     ]
    },
    {
@@ -1556,6 +1897,10 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Tutti-Stills_04-Chen-Vincent-文森-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Tutti-Stills_03-Chen-Vincent-文森-scaled.jpeg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Tutti-Stills_02-Chen-Vincent-文森-scaled.jpeg"
+    ],
+    "moods": [
+     "galau",
+     "keluarga"
     ]
    },
    {
@@ -1578,6 +1923,15 @@ window.JFW = {
     "poster": "https://jakartafilmweek.com/wp-content/uploads/2026/10/ParadiseGarden-Poster-Shortcuts-Distribution-scaled.jpg",
     "stills": [
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/PARADISEGARDEN_1-Shortcuts-Distribution-1.jpg"
+    ],
+    "kw": [
+     "women",
+     "mother son relationship",
+     "equality",
+     "education"
+    ],
+    "moods": [
+     "galau"
     ]
    },
    {
@@ -1602,6 +1956,14 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Paper-Life-Still-1-Sofia-Tocari.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Paper-Life-Still-2-Sofia-Tocari.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Paper-Life-Still-3-Sofia-Tocari.jpg"
+    ],
+    "kw": [
+     "men",
+     "work/labour",
+     "self-discovery"
+    ],
+    "moods": [
+     "galau"
     ]
    },
    {
@@ -1626,6 +1988,17 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Stills_02-mukti-krishan-scaled.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Stills_03-mukti-krishan-scaled.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Stills_05-mukti-krishan-scaled.png"
+    ],
+    "kw": [
+     "child's point of view",
+     "paranoia",
+     "bully"
+    ],
+    "cw": [
+     "disturbing behaviour"
+    ],
+    "moods": [
+     "tegang"
     ]
    },
    {
@@ -1651,6 +2024,17 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/DIHAPUS-DARI-PETA_ERASED-FROM-THE-MAP_STILL-1-Program-Jakarta-Film-Week.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/DIHAPUS-DARI-PETA_ERASED-FROM-THE-MAP_STILL-2-Program-Jakarta-Film-Week.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/DIHAPUS-DARI-PETA_ERASED-FROM-THE-MAP_STILL-Program-Jakarta-Film-Week.jpg"
+    ],
+    "kw": [
+     "child's point of view",
+     "social commentary",
+     "land"
+    ],
+    "cw": [
+     "dangerous behaviour"
+    ],
+    "moods": [
+     "sejarah"
     ]
    },
    {
@@ -1675,6 +2059,12 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/UPON_SUNRISE_01_300dpi_1800x1080_c_Non-Aligned_Films-Lights-On.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/UPON_SUNRISE_02_300dpi_1800x1080_c_Non-Aligned_Films-Lights-On.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/UPON_SUNRISE_03_300dpi_1800x1080_c_Non-Aligned_Films-Lights-On.jpg"
+    ],
+    "kw": [
+     "women",
+     "work/labour",
+     "economy",
+     "domestic problem"
     ]
    },
    {
@@ -1701,6 +2091,20 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Travelling_Cest-ma-soeur-2026_Stills_04_LO-Pierre-Brouillette-Hamelin.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Travelling_Cest-ma-soeur-2026_Stills_03_LO-Pierre-Brouillette-Hamelin.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Travelling_Cest-ma-soeur-2026_Stills_02_LO-Pierre-Brouillette-Hamelin.jpg"
+    ],
+    "kw": [
+     "coming of age",
+     "sisterhood",
+     "dance",
+     "disability",
+     "self-discovery"
+    ],
+    "cw": [
+     "discrimination"
+    ],
+    "moods": [
+     "ketawa",
+     "galau"
     ]
    },
    {
@@ -1725,6 +2129,11 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Still_Baby-Majeur_1-Eva-Dullaart.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Still_Baby-Majeur_2-Eva-Dullaart.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/Still_Baby-Majeur_3-Eva-Dullaart.jpg"
+    ],
+    "kw": [
+     "woman",
+     "parenthood",
+     "society"
     ]
    },
    {
@@ -1749,6 +2158,15 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/4PLY_Stills_01_1.1.2-Daryl-Cheong-1.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/4PLY_Stills_11_2.14.1-Daryl-Cheong-1.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/10/4PLY_Stills_04_1.8.1-Daryl-Cheong-1.png"
+    ],
+    "kw": [
+     "elderly",
+     "work/labour",
+     "cinema/filmmaking",
+     "economy"
+    ],
+    "moods": [
+     "tegang"
     ]
    },
    {
@@ -1775,6 +2193,16 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/BABY-FAT_STILL-03-Margarita-Mina-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/BABY-FAT_STILL-04-Margarita-Mina-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/BABY-FAT_STILL-05-Margarita-Mina-scaled.jpg"
+    ],
+    "kw": [
+     "coming of age",
+     "mother daughter relationship",
+     "culture",
+     "identity"
+    ],
+    "moods": [
+     "galau",
+     "sejarah"
     ]
    },
    {
@@ -1799,6 +2227,17 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Main-Film-Still-Preference-Yuzana-Win-1-scaled.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Film-Still-2-Yuzana-Win-scaled.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Film-Still-1-Yuzana-Win-scaled.png"
+    ],
+    "kw": [
+     "woman",
+     "work/labour",
+     "politics",
+     "slice of life",
+     "loneliness"
+    ],
+    "moods": [
+     "galau",
+     "sejarah"
     ]
    },
    {
@@ -1823,6 +2262,17 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still_1-Sam-Kuwa.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still_3-Sam-Kuwa.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Still_4-Sam-Kuwa.png"
+    ],
+    "kw": [
+     "boyhood",
+     "masculinity",
+     "self-discovery"
+    ],
+    "cw": [
+     "dangerous behaviour"
+    ],
+    "moods": [
+     "sejarah"
     ]
    },
    {
@@ -1852,6 +2302,16 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/ak6-Madina-Yelikbayeva-scaled.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/ak7-Madina-Yelikbayeva-scaled.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/ak8-Madina-Yelikbayeva-scaled.png"
+    ],
+    "kw": [
+     "child's point of view",
+     "family",
+     "humanity",
+     "slice of life"
+    ],
+    "moods": [
+     "galau",
+     "keluarga"
     ]
    },
    {
@@ -1875,6 +2335,10 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/vlcsnap-2025-09-15-12h34m44s680-Pentacle-Films.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/vlcsnap-2025-09-15-12h37m21s788-Pentacle-Films.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/vlcsnap-2025-09-15-12h38m17s802-Pentacle-Films.png"
+    ],
+    "moods": [
+     "ketawa",
+     "keluarga"
     ]
    },
    {
@@ -1899,6 +2363,17 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/IMG_2595-Shane-David.jpeg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/IMG_9962-Shane-David.jpeg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/IMG_2787-Shane-David.jpeg"
+    ],
+    "kw": [
+     "children",
+     "social commentary",
+     "urban",
+     "society",
+     "land"
+    ],
+    "moods": [
+     "keluarga",
+     "sejarah"
     ]
    },
    {
@@ -1923,6 +2398,18 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/THE-PAIR-OF-WHITE-PIGEONS-FILM.00_02_51_10.Still007-shaumik.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/THE-PAIR-OF-WHITE-PIGEONS-FILM.00_06_47_05.Still010-shaumik.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/THE-PAIR-OF-WHITE-PIGEONS-FILM.00_07_48_13.Still015-shaumik.jpg"
+    ],
+    "kw": [
+     "social commentary",
+     "child's point of view",
+     "poverty",
+     "economy"
+    ],
+    "cw": [
+     "Dangerous Behaviour"
+    ],
+    "moods": [
+     "keluarga"
     ]
    },
    {
@@ -1948,6 +2435,17 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/CHOPPED_STILL1-vv.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/CHOPPED_STILL3-vv.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/CHOPPED_STILL2-vv.png"
+    ],
+    "kw": [
+     "boyhood",
+     "father son relationship",
+     "self-discovery",
+     "masculinity"
+    ],
+    "moods": [
+     "galau",
+     "tegang",
+     "keluarga"
     ]
    },
    {
@@ -1978,6 +2476,17 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/7_HOME_STILL-IMAGE-Khelfi-Chen.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/9_HOME_STILL-IMAGE-Khelfi-Chen.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/10_HOME_STILL-IMAGE-Copy-Khelfi-Chen.png"
+    ],
+    "kw": [
+     "coming of age",
+     "friendship",
+     "self-discovery",
+     "identity"
+    ],
+    "moods": [
+     "ketawa",
+     "galau",
+     "keluarga"
     ]
    },
    {
@@ -2002,6 +2511,14 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/CitysLaundryAndTaxes_still01-Diana-Galang-scaled.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/CitysLaundryAndTaxes_still03-Diana-Galang-scaled.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/CitysLaundryAndTaxes_still05-Diana-Galang-scaled.png"
+    ],
+    "kw": [
+     "youth",
+     "social/political repression"
+    ],
+    "moods": [
+     "tegang",
+     "sejarah"
     ]
    },
    {
@@ -2026,6 +2543,15 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Perfected-Grammar-Still-1-Andrea-Suwito-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Perfected-Grammar-Still-2-Andrea-Suwito-scaled.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Perfected-Grammar-Still-5-Andrea-Suwito-scaled.jpg"
+    ],
+    "kw": [
+     "women",
+     "history",
+     "identity",
+     "politics"
+    ],
+    "moods": [
+     "sejarah"
     ]
    },
    {
@@ -2052,6 +2578,15 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/x720.jpeg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/17863305452.jpg",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/1788012862.jpg"
+    ],
+    "kw": [
+     "social/political repression",
+     "justice",
+     "youth",
+     "activism"
+    ],
+    "moods": [
+     "sejarah"
     ]
    },
    {
@@ -2076,6 +2611,14 @@ window.JFW = {
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/Ah-Girl-Fine-Cut-2.00_07_37_19.Still003-Felix-Tsang.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/240730-AG-Trailer-5min-Master.00_03_27_16.Still003-Felix-Tsang.png",
      "https://jakartafilmweek.com/wp-content/uploads/2026/09/240730-AG-Trailer-5min-Master.00_01_20_14.Still005-Felix-Tsang.png"
+    ],
+    "kw": [
+     "child's point of view",
+     "family",
+     "marriage"
+    ],
+    "moods": [
+     "galau"
     ]
    }
   ],

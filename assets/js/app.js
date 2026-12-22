@@ -43,6 +43,12 @@
   const addSessBtn = (id) => { const on = J.hasSess(id); return `<button class="add ${on ? 'on' : ''}" data-addsess="${id}" aria-pressed="${on}" aria-label="${on ? 'Hapus dari' : 'Tambah ke'} Jadwalku">${on ? '✓' : '+'}</button>`; };
   const ticket = (s, cls = 'btn-orange') => s.seat === 'habis' ? `<span class="soldout">Habis</span>` : `<a class="btn btn-sm ${cls}" href="${D.ticketUrl}" target="_blank" rel="noopener">Tiket ↗</a>`;
   const filmCard = (f) => `<div class="card"><a href="/film/${f.slug}" class="ph"><img src="${D.img(f.img)}" alt="" loading="lazy">${f.j500 ? '<span class="badge">Jakarta 500</span>' : ''}</a>${addBtn(f.slug)}<a href="/film/${f.slug}" style="text-decoration:none"><h3>${esc(f.title)}</h3></a><span class="small mut">${[f.country, f.year, f.duration && f.duration + ' mnt', f.rating].filter(Boolean).join(' · ')}</span><a class="chip prog" href="/program/${f.program}" style="width:max-content;min-height:30px;font-size:13px">${esc(prog(f.program)?.name)}</a></div>`;
+  /* Mood dipetakan dari Genre dan Keywords film (lihat gen_data.py); tim program bisa mengoreksi per film. */
+  const MOODS = [['ketawa', 'Mau ketawa'], ['galau', 'Galau'], ['tegang', 'Tegang'], ['keluarga', 'Ajak keluarga'], ['sejarah', 'Penasaran sejarah']];
+  const moodName = (k) => (MOODS.find((m) => m[0] === k) || [0, k])[1];
+  /* Pencarian program: input + datalist, nama program ↔ slug */
+  const progInput = (id, cur) => `<input id="${id}" class="search fsel" list="${id}-list" placeholder="Semua program" aria-label="Cari program" value="${esc(cur ? (prog(cur) || {}).name || '' : '')}" autocomplete="off"><datalist id="${id}-list">${D.programs.map((p) => `<option value="${esc(p.name)}">`).join('')}</datalist>`;
+  const progFromName = (v) => { const p = D.programs.find((x) => x.name.toLowerCase() === v.trim().toLowerCase()); return p ? p.slug : ''; };
   const toast = (m) => { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.append(t); } t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); };
   window.JFWAPP.toast = toast; window.JFWAPP.balang = balang;
 
@@ -88,7 +94,13 @@
     const now = new Date(), start = new Date(D.festival.start); const diff = Math.max(0, start - now);
     const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, m = Math.floor(diff / 6e4) % 60;
     const next = S.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 4);
-    const picks = ['rose', 'papaya', 'jia', 'cintaku-di-rumah-susun', 'chronicles-from-siege'].map(film);
+    const picks = ['rose', 'papaya', 'jia', 'cintaku-di-rumah-susun', 'chronicles-from-siege', 'teenage-sex-and-death-at-camp-miasma', 'flightless-bird', 'curhatan-revi-siterusah'].map(film).filter(Boolean);
+    const moodPreview = film('kholik') || D.films[0];
+    /* Info baru nih: siaran pers, artikel, dan feature terbaru dari halaman Media */
+    const P = D.pages || {};
+    const listCards = (p) => ((P[p] || { blocks: [] }).blocks.find((b) => b[0] === 'cards') || [0, []])[1];
+    const news = [listCards('/press-release')[0], listCards('/article')[0], listCards('/feature')[0], listCards('/press-release')[1], listCards('/article')[1]].filter(Boolean);
+    const sponsors = D.info ? D.info.about.partners.filter(([l]) => /Dipersembahkan|Didukung|Pendukung|venue/i.test(l)).flatMap(([, ls]) => ls) : [];
     return `<section class="hero"><div class="art" style="background-image:url('${D.kv}')"></div><div class="wrap">
       <span class="badge">${D.festival.dates} · 5 venue di Jakarta</span>
       <h1>Lima abad Jakarta, diputar dalam satu reel</h1>
@@ -99,15 +111,21 @@
     <section class="board band"><div class="wrap"><div class="sec-h"><h2>Sebentar lagi</h2><div class="chips"><a class="btn btn-sm btn-ghostw" href="/jadwal">Jadwal lengkap</a></div></div>
       ${next.map((s) => { const f = film(s.f), v = venue(s.v); return `<div class="row"><span class="t">${s.time.replace(':', '.')}</span><img src="${D.img(f.img)}" alt="" loading="lazy"><div><a href="/film/${f.slug}" style="text-decoration:none"><h3>${esc(f.title)}</h3></a><span class="small" style="color:#C9CCFF">${dayName(s.date)} · ${esc(prog(f.program).name)}</span></div><span class="v v-col">${v.name} · ${esc(s.studio)}</span><span class="acts">${addSessBtn(s.id)}${ticket(s)}</span></div>`; }).join('')}
     </div></section>
-    <section class="band"><div class="wrap"><div class="sec-h"><h2>Film pilihan</h2><a href="/films">Lihat semua film →</a></div><div class="rowscroll">${picks.map(filmCard).join('')}</div></div></section>
-    <section class="band" style="background:var(--orange)"><div class="wrap" style="display:grid;gap:18px;max-width:900px;margin-left:0"><h2>Bingung mau nonton apa?</h2><p>Mulai dari program, lalu tambah film ke Jadwalku. Susunannya bisa kamu bagikan ke Instagram.</p><div><a class="btn btn-black" href="/program">Jelajahi program</a></div></div></section>
+    <section class="band"><div class="wrap"><div class="sec-h"><div><h2>Mau lihat ada film apa aja?</h2><p class="mut" style="margin-top:8px">${D.films.length} film dari ${D.programs.length} program. Ini sebagian.</p></div><a href="/films">Lihat semua film →</a></div><div class="rowscroll">${picks.map(filmCard).join('')}</div></div></section>
+    <section class="band" style="background:var(--orange)"><div class="wrap split" style="align-items:center"><div style="display:grid;gap:18px"><h2>Bingung mau nonton apa?</h2><p style="max-width:52ch">Pilih mood, geser kartu film. Yang kamu simpan langsung masuk Jadwalku.</p>
+      <div class="chips">${MOODS.map(([k, n]) => `<a class="chip moodchip" href="/mood-match?mood=${k}">${esc(n)}</a>`).join('')}</div><div><a class="btn btn-black" href="/mood-match">Mulai Mood Match</a></div></div>
+      <a class="mmprev" href="/mood-match" aria-label="Mulai Mood Match"><img src="${D.img(moodPreview.img)}" alt="" loading="lazy"><span><b>${esc(moodPreview.title)}</b><small>${esc([moodPreview.country, moodPreview.year, prog(moodPreview.program)?.name].filter(Boolean).join(' · '))}</small></span><i aria-hidden="true">✕</i><i aria-hidden="true" class="ok">+</i></a></div></section>
     <section class="band"><div class="wrap"><div class="sec-h"><h2>Program</h2><a href="/program">Semua program →</a></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${D.programs.slice(0, 6).map((p) => `<a class="prog-card" href="/program/${p.slug}" style="background-image:url('${D.img(p.img)}')"><div>${p.j500 ? '<span class="badge">Jakarta 500</span>' : ''}<b>${esc(p.name)}</b><small>${inProg(p.slug).length} film</small></div></a>`).join('')}</div></div></section>
     <section class="band" style="background:var(--cobalt);color:#fff"><div class="wrap"><div class="sec-h"><div><h2>Jakarta 500 tahun</h2><p style="color:#E6E8FF;margin-top:8px">Film-film tentang Jakarta, dari 1900 sampai sekarang.</p></div><a class="btn btn-yellow" href="/jakarta-500">Buka lini masa</a></div>
       <div class="rowscroll">${D.eras.map(([y, t]) => `<a href="/jakarta-500#${encodeURIComponent(y)}" style="text-decoration:none;color:#fff;background:#000;border-radius:10px;padding:16px;min-height:150px;display:grid;align-content:end"><b style="font-family:var(--display);font-size:26px;color:var(--orange)">${y}</b><span>${esc(t)}</span></a>`).join('')}</div></div></section>
     <section class="band"><div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
       <div class="panel" style="background:#000;color:#fff"><span class="eyebrow">JFW NET—INDUSTRY PROGRAM</span><h3 style="margin:10px 0 18px">Temu pembuat film dan industri</h3><a class="btn btn-orange btn-sm" href="/jfw-net">Lihat program</a></div>
-      <div class="panel" style="background:var(--soft)"><span class="eyebrow" style="color:var(--cobalt)">JAKARTA FILM FUND</span><h3 style="margin:10px 0 8px">Film pendek karya sineas muda Jakarta</h3><p class="mut" style="margin-bottom:18px">Karya hasil Jakarta Film Fund tayang perdana di festival.</p><a class="btn btn-black btn-sm" href="/program/jakarta-film-fund-2026">Lihat karyanya</a></div>
-    </div></section>`;
+      <div class="panel" style="background:var(--soft)"><span class="eyebrow" style="color:var(--cobalt)">JAKARTA FILM FUND</span><h3 style="margin:10px 0 8px">Film pendek karya sineas muda Jakarta</h3><p class="mut" style="margin-bottom:18px">Karya hasil Jakarta Film Fund tayang perdana di festival.</p><a class="btn btn-black btn-sm" href="/jakarta-film-fund/jff-2026">Lihat karyanya</a></div>
+    </div></section>
+    ${news.length ? `<section class="band" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>Info baru nih</h2><a href="/press-release">Semua kabar →</a></div>
+      <div class="hl"><a class="hl-main" href="${esc(news[0].url)}"><img src="${esc(news[0].img)}" alt="" loading="lazy"><span class="hl-k">${esc(news[0].k || 'Kabar')}</span><b>${esc(news[0].t)}</b></a>
+      <div class="hl-side">${news.slice(1, 5).map((c) => `<a href="${esc(c.url)}"><img src="${esc(c.img)}" alt="" loading="lazy"><span><span class="hl-k">${esc(c.k || 'Kabar')}</span><b>${esc(c.t)}</b></span></a>`).join('')}</div></div></div></section>` : ''}
+    ${sponsors.length ? `<section class="sponsor" aria-label="Rekanan festival"><div class="wrap sponsor-h"><span>Didukung oleh</span><a href="/about/partners">Semua rekanan →</a></div><div class="marquee"><div class="track">${[0, 1].map((i) => `<div class="set" ${i ? 'aria-hidden="true"' : ''}>${sponsors.map((u) => `<img src="${esc(u)}" alt="${i ? '' : esc(decodeURIComponent(u.split('/').pop()).replace(/\.\w+$/, '').replace(/[-_]+/g, ' '))}" loading="lazy">`).join('')}</div>`).join('')}</div></div></section>` : ''}`;
   };
 
   /* Kelompok usia untuk filter: nilai rating asli → kelompok */
@@ -116,13 +134,14 @@
 
   views.films = () => {
     const q = new URLSearchParams(location.search);
-    const st = { q: q.get('q') || '', hari: q.get('hari') || '', venue: q.get('venue') || '', filter: q.get('filter') || '', waktu: q.get('waktu') || '', usia: q.get('usia') || '' };
+    const st = { q: q.get('q') || '', hari: q.get('hari') || '', venue: q.get('venue') || '', filter: q.get('filter') || '', waktu: q.get('waktu') || '', usia: q.get('usia') || '', mood: q.get('mood') || '' };
     const match = (f) => {
       const ss = sessOf(f.slug).filter((s) => (!st.hari || s.date === st.hari) && (!st.venue || s.v === st.venue) && (!st.waktu || WAKTU.find((w) => w[0] === st.waktu)[1](s.time)));
       if ((st.hari || st.venue || st.waktu) && !ss.length) return false;
       if (st.filter && !(f.progs || [f.program]).includes(st.filter)) return false;
       if (st.usia && !(AGE.find((a) => a[0] === st.usia)[2]).includes(f.rating)) return false;
-      if (st.q && !(f.title + ' ' + (f.director || '') + ' ' + (f.country || '')).toLowerCase().includes(st.q.toLowerCase())) return false;
+      if (st.mood && !(f.moods || []).includes(st.mood)) return false;
+      if (st.q && !(f.title + ' ' + (f.director || '') + ' ' + (f.country || '') + ' ' + (f.genre || '') + ' ' + (f.kw || []).join(' ')).toLowerCase().includes(st.q.toLowerCase())) return false;
       return true;
     };
     const draw = () => {
@@ -136,12 +155,15 @@
     };
     setTimeout(() => {
       const root = $('#app');
-      root.addEventListener('input', (e) => { if (e.target.id === 'q') { st.q = e.target.value.trim(); draw(); } });
-      root.addEventListener('change', (e) => { const k = e.target.dataset.f; if (k) { st[k] = e.target.value; draw(); } });
+      root.addEventListener('input', (e) => {
+        if (e.target.id === 'q') { st.q = e.target.value.trim(); draw(); }
+        if (e.target.id === 'fprog') { const s = progFromName(e.target.value); if (s || !e.target.value) { st.filter = s; draw(); } }
+      });
+      root.addEventListener('change', (e) => { const k = e.target.dataset.f; if (k) { st[k] = e.target.value; draw(); } if (e.target.id === 'fprog') { st.filter = progFromName(e.target.value); if (!st.filter) e.target.value = ''; draw(); } });
       root.addEventListener('click', (e) => {
         const d = e.target.closest('[data-day]'); if (d) { st.hari = d.dataset.day; draw(); return; }
         const a = e.target.closest('[data-age]'); if (a) { st.usia = st.usia === a.dataset.age ? '' : a.dataset.age; draw(); return; }
-        if (e.target.closest('[data-reset]')) { Object.keys(st).forEach((k) => (st[k] = '')); $('#q').value = ''; $$('[data-f]').forEach((s) => (s.value = '')); draw(); }
+        if (e.target.closest('[data-reset]')) { Object.keys(st).forEach((k) => (st[k] = '')); $('#q').value = ''; $('#fprog').value = ''; $$('[data-f]').forEach((s) => (s.value = '')); draw(); }
       });
       draw();
     });
@@ -149,9 +171,10 @@
     return `<section class="phead"><div class="wrap"><span class="crumb">Langkah 1 dari 3 · Pilih film</span><h1>Film</h1><p style="color:#A6A6B0">${D.festival.dates} · tap + untuk menambah ke Jadwalku</p></div></section>
       <section class="fbar"><div class="wrap">
         <div class="days" id="days" role="group" aria-label="Pilih hari"></div>
-        <div class="frow"><input id="q" class="search" type="search" placeholder="Cari judul film, sutradara, negara" aria-label="Cari film" value="${esc(st.q)}">
+        <div class="frow"><input id="q" class="search" type="search" placeholder="Cari judul, sutradara, negara, genre, keyword" aria-label="Cari film" value="${esc(st.q)}">
           ${sel('venue', 'Semua venue', D.venues.filter((v) => S.some((s) => s.v === v.id)).map((v) => [v.id, v.name]))}
-          <select class="search fsel" data-f="filter" aria-label="Semua program"><option value="">Semua program</option>${D.groups.map(([g, gn]) => `<optgroup label="${esc(gn)}">${D.programs.filter((p) => p.group === g).map((p) => `<option value="${p.slug}" ${p.slug === st.filter ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select>
+          ${progInput('fprog', st.filter)}
+          ${sel('mood', 'Semua mood', MOODS)}
           ${sel('waktu', 'Semua waktu', WAKTU.map(([v, n]) => [v, n]))}
           <div class="chips" role="group" aria-label="Klasifikasi usia">${AGE.map(([k, n]) => `<button class="chip" data-age="${k}" aria-pressed="false">${n}</button>`).join('')}</div></div>
         <p class="small mut" id="count" style="margin-top:14px"></p>
@@ -167,11 +190,25 @@
     const age = AGE.find((a) => a[2].includes(f.rating));
     const meta = [[f.country, `/films?q=${encodeURIComponent((f.country || '').split(',')[0])}`], [f.year], [f.duration && f.duration + ' menit'], [f.genre], [f.rating, age && `/films?usia=${age[0]}`]].filter(([t]) => t);
     const related = D.films.filter((x) => x.slug !== slug && (x.progs || [x.program]).some((s) => (f.progs || [f.program]).includes(s))).slice(0, 4);
+    const yt = (u) => { const m = (u || '').match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; };
+    const vid = yt(f.trailer);
+    setTimeout(() => {
+      const b = $('[data-trailer]'); if (!b) return;
+      b.addEventListener('click', () => {
+        const h = $('.fhero'); if ($('.trailer', h)) return;
+        h.classList.add('playing');
+        h.insertAdjacentHTML('afterbegin', `<div class="trailer"><iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0" title="Trailer ${esc(f.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`);
+        b.outerHTML = `<a class="btn btn-ghostw" href="${esc(f.trailer)}" target="_blank" rel="noopener">Buka di YouTube ↗</a>`;
+      });
+    });
     return `<section class="fhero"><img class="bg" src="${D.img(f.img)}" alt=""><div class="wrap"><span class="crumb"><a href="/films">Film</a> / <a href="/program/${p.slug}">${esc(p.name)}</a></span><h1>${esc(f.title)}</h1>
       <div class="chips">${ps.map((x) => `<a class="chip dk" href="/program/${x.slug}" style="border-color:var(--orange);color:var(--orange)">${esc(x.name)}</a>`).join('')}${meta.map(([t, u]) => u ? `<a class="chip dk" href="${u}">${esc(t)}</a>` : `<span class="chip dk">${esc(t)}</span>`).join('')}</div>
-      <div class="chips"><button class="btn ${J.has(slug) ? 'btn-orange' : 'btn-ghostw'}" data-add="${slug}">${J.has(slug) ? '✓ Di Jadwalku' : '+ Jadwalku'}</button>${f.trailer ? `<a class="btn btn-ghostw" href="${esc(f.trailer)}" target="_blank" rel="noopener">▶ Trailer ↗</a>` : ''}${f.tmdb ? `<a class="btn lb" href="https://letterboxd.com/tmdb/${f.tmdb}/" target="_blank" rel="noopener"><i><b style="background:#FF8000"></b><b style="background:#00E054"></b><b style="background:#40BCF4"></b></i>Letterboxd ↗</a>` : ''}</div></div></section>
+      <div class="chips"><button class="btn ${J.has(slug) ? 'btn-orange' : 'btn-ghostw'}" data-add="${slug}">${J.has(slug) ? '✓ Di Jadwalku' : '+ Jadwalku'}</button>${vid ? `<button class="btn btn-ghostw" data-trailer>▶ Putar trailer</button>` : ''}${f.tmdb ? `<a class="btn lb" href="https://letterboxd.com/tmdb/${f.tmdb}/" target="_blank" rel="noopener"><i><b style="background:#FF8000"></b><b style="background:#00E054"></b><b style="background:#40BCF4"></b></i>Letterboxd ↗</a>` : ''}</div></div></section>
       <section class="band"><div class="wrap split"><div style="display:grid;gap:36px">
-        <div class="fsyn"><div class="fposter">${f.poster ? `<img src="${esc(f.poster)}" alt="Poster ${esc(f.title)}" loading="lazy">` : '<span>Poster menyusul</span>'}</div><div><h2 style="font-size:26px;margin-bottom:12px">Sinopsis</h2><p style="max-width:68ch">${esc(f.synopsis || 'Sinopsis akan ditambahkan oleh tim program.')}</p></div></div>
+        <div class="fsyn"><div class="fposter">${f.poster ? `<img src="${esc(f.poster)}" alt="Poster ${esc(f.title)}" loading="lazy">` : '<span>Poster menyusul</span>'}</div><div><h2 style="font-size:26px;margin-bottom:12px">Sinopsis</h2><p style="max-width:68ch">${esc(f.synopsis || 'Sinopsis akan ditambahkan oleh tim program.')}</p>
+          ${(f.moods || []).length ? `<div class="tagrow"><span class="small mut">Mood</span><div class="chips">${f.moods.map((m) => `<a class="chip moodchip sm" href="/films?mood=${m}">${esc(moodName(m))}</a>`).join('')}<a class="chip sm" href="/mood-match?mood=${f.moods[0]}">Mood Match →</a></div></div>` : ''}
+          ${(f.kw || []).length ? `<div class="tagrow"><span class="small mut">Keywords</span><div class="chips">${f.kw.map((k) => `<a class="chip sm" href="/films?q=${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}</div></div>` : ''}
+          ${(f.cw || []).length ? `<p class="cw"><b>Peringatan konten:</b> ${esc(f.cw.join(', '))}</p>` : ''}</div></div>
         ${f.j500 ? `<a href="/jakarta-500#${encodeURIComponent(f.j500)}" class="panel" style="background:var(--cobalt);color:#fff;text-decoration:none;display:grid;gap:8px"><span class="badge" style="width:max-content">Jakarta 500</span><b style="font-size:20px">Ada di lini masa: era ${esc(f.j500)}</b><span style="color:var(--yellow);font-weight:700">Buka di lini masa →</span></a>` : ''}
         ${f.director ? `<div><h2 style="font-size:26px;margin-bottom:16px">Sutradara</h2><div class="dir">${f.dphoto ? `<img src="${esc(f.dphoto)}" alt="" loading="lazy">` : ''}<div><b style="font-size:19px">${esc(f.director)}</b>${f.dbio ? `<p class="mut" style="margin-top:8px;max-width:64ch">${esc(f.dbio)}</p>` : ''}</div></div></div>` : ''}
       </div><aside class="panel sticky"><h3 style="margin-bottom:16px">Jadwal pemutaran</h3>${ss.map((s) => { const v = venue(s.v); return `<div class="sess"><div><div class="when">${dayName(s.date)} · ${s.time.replace(':', '.')}</div><div class="small mut"><a href="/venue-location-map#venue-${v.n}">${v.name}</a> · ${esc(s.studio)}</div></div><div style="display:flex;gap:8px;align-items:center">${addSessBtn(s.id)}${ticket(s)}</div></div>`; }).join('') || `<p class="mut">${ps.some((x) => /jfw360|vidio/.test(x.slug)) ? 'Film ini tayang daring lewat JFW360 dan Vidio.' : 'Jadwal menyusul.'}</p>`}<p class="note" style="margin-top:8px">Tiket dijual di TIX.id, dibuka di tab baru.</p></aside></div></section>
@@ -179,18 +216,89 @@
       ${related.length ? `<section class="band" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>Film lain di program ini</h2><a href="/program/${p.slug}">Semua film ${esc(p.name)} →</a></div><div class="grid">${related.map(filmCard).join('')}</div></div></section>` : ''}`;
   };
 
-  views.jadwal = () => {
-    const q = new URLSearchParams(location.search); let day = q.get('hari') || DAYS[3]; let ven = q.get('venue') || '';
+  /* ---------- Mood Match: pilih mood, geser kartu film ---------- */
+  views.mood = () => {
+    document.title = 'Mood Match · Jakarta Film Week 2027';
+    const q = new URLSearchParams(location.search);
+    let mood = MOODS.some((m) => m[0] === q.get('mood')) ? q.get('mood') : '';
+    let deck = [], i = 0, saved = 0;
+    const build = () => { deck = D.films.filter((f) => (f.moods || []).includes(mood) && !J.has(f.slug)); i = 0; saved = 0; };
+    if (mood) build();
+    const card = (f) => {
+      const ss = sessOf(f.slug);
+      return `<article class="mmcard" data-slug="${f.slug}" tabindex="-1" aria-label="${esc(f.title)}"><img src="${D.img(f.img)}" alt="" draggable="false">
+        <div class="mmbody"><span class="small" style="color:var(--orange);font-weight:700">${esc((prog(f.program) || {}).name || '')}</span><h2>${esc(f.title)}</h2>
+        <p class="small mut">${esc([f.country, f.year, f.duration && f.duration + ' menit', f.rating].filter(Boolean).join(' · '))}</p>
+        <p class="clamp3">${esc(f.synopsis || '')}</p>
+        <p class="small"><b>${ss.length ? `${ss.length} jadwal · ${dayName(ss[0].date)} ${ss[0].time.replace(':', '.')}` : 'Tayang daring lewat JFW360'}</b> · <a href="/film/${f.slug}">Detail film</a></p></div>
+        <span class="stamp yes" aria-hidden="true">SIMPAN</span><span class="stamp no" aria-hidden="true">LEWATI</span></article>`;
+    };
     const draw = () => {
-      const list = S.filter((s) => s.date === day && (!ven || s.v === ven)).sort((a, b) => a.time.localeCompare(b.time));
+      $$('[data-mood]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mood === mood));
+      const u = new URL(location); mood ? u.searchParams.set('mood', mood) : u.searchParams.delete('mood'); history.replaceState(null, '', u);
+      const st = $('#mmstage');
+      if (!mood) { st.innerHTML = `<div class="mmempty"><b>Pilih salah satu mood di atas.</b><p class="mut">Kartu film muncul satu per satu. Geser ke kanan untuk menyimpan ke Jadwalku, ke kiri untuk melewati.</p></div>`; return; }
+      if (i >= deck.length) {
+        st.innerHTML = `<div class="mmempty"><b>${deck.length ? `Semua film mood ${esc(moodName(mood))} udah kamu lihat.` : `Film mood ${esc(moodName(mood))} udah ada di Jadwalku semua.`}</b><p class="mut">${saved} film baru masuk Jadwalku.</p><div class="chips" style="justify-content:center"><a class="btn btn-orange" href="/films/jadwalku">Lihat Jadwalku</a><button class="btn btn-ghost" data-restart>Ulangi mood ini</button></div></div>`;
+        return;
+      }
+      st.innerHTML = `<p class="small mut mmprog">Film ${i + 1} dari ${deck.length} · ${saved} disimpan</p><div class="mmdeck">${deck[i + 1] ? `<div class="mmnext" aria-hidden="true"><img src="${D.img(deck[i + 1].img)}" alt=""></div>` : ''}${card(deck[i])}</div>
+        <div class="mmacts"><button class="mmbtn no" data-act="skip" aria-label="Lewati film ini">✕<span>Lewati</span></button><button class="mmbtn yes" data-act="save" aria-label="Simpan ke Jadwalku">+<span>Jadwalku</span></button></div>
+        <p class="small mut" style="text-align:center">Bisa juga pakai tombol panah ← →</p>`;
+      bindDrag();
+    };
+    const act = (kind) => {
+      const c = $('.mmcard'); if (!c || c.dataset.busy) return; c.dataset.busy = 1;
+      const f = deck[i];
+      if (kind === 'save') { if (!J.has(f.slug)) J.toggleFilm(f.slug); saved++; toast(`${f.title} masuk Jadwalku`); }
+      c.classList.add(kind === 'save' ? 'out-r' : 'out-l');
+      setTimeout(() => { i++; draw(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220);
+    };
+    const bindDrag = () => {
+      const c = $('.mmcard'); if (!c) return;
+      let x0 = null, dx = 0;
+      c.addEventListener('pointerdown', (e) => { if (e.target.closest('a')) return; x0 = e.clientX; dx = 0; c.setPointerCapture(e.pointerId); c.classList.add('drag'); });
+      c.addEventListener('pointermove', (e) => { if (x0 === null) return; dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; c.classList.toggle('lean-r', dx > 40); c.classList.toggle('lean-l', dx < -40); });
+      const end = () => { if (x0 === null) return; x0 = null; c.classList.remove('drag'); if (dx > 110) act('save'); else if (dx < -110) act('skip'); else { c.style.transform = ''; c.classList.remove('lean-r', 'lean-l'); } };
+      c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+    };
+    setTimeout(() => {
+      const root = $('#app');
+      root.addEventListener('click', (e) => {
+        const m = e.target.closest('[data-mood]'); if (m) { mood = m.dataset.mood; build(); draw(); return; }
+        const a = e.target.closest('[data-act]'); if (a) { act(a.dataset.act); return; }
+        if (e.target.closest('[data-restart]')) { build(); draw(); }
+      });
+      document.addEventListener('keydown', (e) => { if (!$('.mmcard') || /input|select|textarea/i.test(document.activeElement.tagName)) return; if (e.key === 'ArrowRight') act('save'); if (e.key === 'ArrowLeft') act('skip'); });
+      draw();
+    });
+    return `<section class="phead or"><div class="wrap"><span class="crumb"><a href="/films">Film</a> / Mood Match</span><h1>Bingung mau nonton apa?</h1><p style="max-width:56ch">Pilih mood, geser kartu film. Yang kamu simpan langsung masuk Jadwalku.</p>
+      <div class="chips" role="group" aria-label="Pilih mood">${MOODS.map(([k, n]) => `<button class="chip moodchip" data-mood="${k}" aria-pressed="${k === mood}">${esc(n)} <span class="cnt">${D.films.filter((f) => (f.moods || []).includes(k)).length}</span></button>`).join('')}</div></div></section>${balang('#000', '#FD780F', 18)}
+      <section class="band"><div class="wrap" id="mmstage"></div>
+      <p class="note wrap" style="margin-top:24px">Mood dipetakan dari genre dan keywords tiap film. <a href="/films${mood ? '?mood=' + mood : ''}">Lihat sebagai daftar →</a></p></section>`;
+  };
+
+  views.jadwal = () => {
+    const q = new URLSearchParams(location.search); let day = q.get('hari') || DAYS[3]; let ven = q.get('venue') || ''; let pf = prog(q.get('filter')) ? q.get('filter') : '';
+    const draw = () => {
+      const list = S.filter((s) => s.date === day && (!ven || s.v === ven) && (!pf || (film(s.f).progs || [film(s.f).program]).includes(pf))).sort((a, b) => a.time.localeCompare(b.time));
       $('#days').innerHTML = DAYS.map((d) => `<button class="chip ${d === day ? 'on' : ''}" data-day="${d}">${dayName(d)}</button>`).join('');
       $('#rows').innerHTML = `<h2 style="font-size:26px;margin-bottom:8px">${dayName(day, true)}</h2><p class="small mut">${list.length} pemutaran</p>` + list.map((s) => { const f = film(s.f), v = venue(s.v); return `<div class="row"><span class="t">${s.time.replace(':', '.')}</span><img src="${D.img(f.img)}" alt="" loading="lazy"><div><a href="/film/${f.slug}" style="text-decoration:none"><h3>${esc(f.title)}</h3></a><span class="small mut">${esc(prog(f.program).name)} · ${f.rating}</span></div><span class="v v-col">${v.name} · ${esc(s.studio)}</span><span class="acts">${addSessBtn(s.id)}${ticket(s)}</span></div>`; }).join('');
-      const u = new URL(location); u.searchParams.set('hari', day); ven ? u.searchParams.set('venue', ven) : u.searchParams.delete('venue'); history.replaceState(null, '', u);
+      const u = new URL(location); u.searchParams.set('hari', day); ven ? u.searchParams.set('venue', ven) : u.searchParams.delete('venue'); pf ? u.searchParams.set('filter', pf) : u.searchParams.delete('filter'); history.replaceState(null, '', u);
+      if (!list.length) $('#rows').insertAdjacentHTML('beforeend', `<div class="panel" style="margin-top:16px">Belum ada pemutaran yang cocok di hari ini. Coba hari lain atau <button class="linkbtn" data-clear>hapus filter</button>.</div>`);
     };
     window.JFWAPP.rerender = draw;
-    setTimeout(() => { $('#days').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (b) { day = b.dataset.day; draw(); } }); $('#ven').addEventListener('change', (e) => { ven = e.target.value; draw(); }); draw(); });
+    setTimeout(() => {
+      $('#days').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (b) { day = b.dataset.day; draw(); } });
+      $('#ven').addEventListener('change', (e) => { ven = e.target.value; draw(); });
+      const jp = $('#jprog');
+      jp.addEventListener('input', () => { const s = progFromName(jp.value); if (s || !jp.value) { pf = s; draw(); } });
+      jp.addEventListener('change', () => { pf = progFromName(jp.value); if (!pf) jp.value = ''; draw(); });
+      $('#rows').addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) { ven = ''; pf = ''; $('#ven').value = ''; jp.value = ''; draw(); } });
+      draw();
+    });
     return `<section class="phead co"><div class="wrap"><span class="crumb">PANDUAN / Jadwal & Tiket</span><h1>Jadwal festival</h1><p style="color:#E6E8FF">${D.festival.dates} · 5 venue · <a href="/regulasi-tiket" style="color:var(--yellow);font-weight:700">Regulasi tiket</a></p>
-      <div class="chips" id="days"></div><div class="filters"><select id="ven" class="search" aria-label="Venue"><option value="">Semua venue</option>${D.venues.map((v) => `<option value="${v.id}" ${v.id === ven ? 'selected' : ''}>${v.name}</option>`).join('')}</select></div></div></section>${balang('#FD780F', '#1F3BFF', 24)}
+      <div class="chips" id="days"></div><div class="filters"><select id="ven" class="search" aria-label="Venue"><option value="">Semua venue</option>${D.venues.map((v) => `<option value="${v.id}" ${v.id === ven ? 'selected' : ''}>${v.name}</option>`).join('')}</select>${progInput('jprog', pf)}</div></div></section>${balang('#FD780F', '#1F3BFF', 24)}
       <section class="band light"><div class="wrap" id="rows"></div></section>`;
   };
 

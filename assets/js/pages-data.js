@@ -1482,7 +1482,11 @@ window.JFW.pages = {
 "blocks": [
 [
 "p",
-"Jakarta Film Fund merupakan program kompetisi ide cerita film pendek dari Jakarta Film Week untuk generasi film baru dengan memberikan pendanaan produksi dan bimbingan profesional mulai dari manajemen produksi, penulisan naskah, penyutradaraan, hingga fasilitas editing film. Hasil karya film yang diproduksi akan ditayangkan di Jakarta Film Week, dan untuk karya terbaik akan mendapatkan penghargaan bergengsi melalui Jakarta Film Fund Award."
+"Jakarta Film Fund adalah program Jakarta Film Week untuk generasi baru pembuat film Jakarta. Ide cerita film pendek yang terpilih dikembangkan bersama para mentor, dari penulisan naskah dan penyutradaraan sampai penyuntingan, lalu filmnya tayang perdana di Jakarta Film Week."
+],
+[
+"p",
+"Setiap tahun, lahir film pendek yang merekam Jakarta dari sudut pandang sineasnya sendiri: kampung padat di Tambora, rumah susun, pasar, sampai cerita keluarga di pinggir kota. Karya terbaik meraih Jakarta Film Fund Award."
 ]
 ],
 "src": "https://jakartafilmweek.com/jakarta-film-fund"
