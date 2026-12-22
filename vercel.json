@@ -2,15 +2,15 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/film/:slug", "destination": "/film.html" },
-    { "source": "/films/jadwalku", "destination": "/jadwalku.html" },
-    { "source": "/films/jadwalku/bagikan", "destination": "/bagikan.html" },
-    { "source": "/program/:slug", "destination": "/program-detail.html" },
-    { "source": "/jakarta-500/arsip", "destination": "/jakarta-500.html" },
-    { "source": "/venue-location-map", "destination": "/peta.html" },
-    { "source": "/about", "destination": "/tentang.html" },
-    { "source": "/festival-film-guest/judges", "destination": "/juri.html" },
-    { "source": "/article", "destination": "/artikel.html" }
+    { "source": "/film/:slug", "destination": "/film" },
+    { "source": "/films/jadwalku", "destination": "/jadwalku" },
+    { "source": "/films/jadwalku/bagikan", "destination": "/bagikan" },
+    { "source": "/program/:slug", "destination": "/program-detail" },
+    { "source": "/jakarta-500/arsip", "destination": "/jakarta-500" },
+    { "source": "/venue-location-map", "destination": "/peta" },
+    { "source": "/about", "destination": "/tentang" },
+    { "source": "/festival-film-guest/judges", "destination": "/juri" },
+    { "source": "/article", "destination": "/artikel" }
   ],
   "redirects": [
     { "source": "/audience/ticketing", "destination": "/jadwal", "permanent": true }

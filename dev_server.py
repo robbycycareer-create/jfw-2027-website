@@ -31,7 +31,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             if rx.match(path):
                 path = dest
                 break
-        else:
+        if True:
             if path != '/' and '.' not in os.path.basename(path) and os.path.exists(os.path.join(ROOT, path.lstrip('/') + '.html')):
                 path = path + '.html'
         full = os.path.join(ROOT, path.lstrip('/'))
