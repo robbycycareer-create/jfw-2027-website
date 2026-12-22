@@ -197,7 +197,68 @@
     <section class="band"><div class="wrap grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${blocks.map(([id, h, p, img]) => `<article id="${id}" class="panel" style="display:grid;gap:10px">${img ? `<img src="${img}" alt="" style="border-radius:14px;aspect-ratio:16/9;object-fit:cover">` : ''}<h3>${h}</h3><p class="mut">${p}</p></article>`).join('')}</div></section>`;
   views.tentang = () => simple('TENTANG', 'Tentang Jakarta Film Week', 'Festival film internasional Jakarta. Mempertemukan pembuat film, penonton, dan industri sejak 2021.', [['pengantar', 'Pengantar', 'Kata pengantar dari pemerintah provinsi dan tim festival.', D.gallery[0]], ['duta', 'Duta festival', 'Profil duta festival 2027.', D.gallery[2]], ['rekanan', 'Rekanan', 'Logo rekanan per kategori.', null], ['penyelenggara', 'Penyelenggara', 'Komite dan kru festival.', null], ['edisi', 'Edisi sebelumnya', 'Arsip 2021–2026: tema, katalog, pemenang, galeri.', D.gallery[3]], ['katalog', 'Katalog program', 'Unduh katalog festival.', null], ['merchandise', 'Merchandise', 'Merchandise resmi festival.', null]]);
   views['jfw-net'] = () => simple('JFW NET—INDUSTRY PROGRAM', 'JFW Net', 'Program industri: tempat pembuat film bertemu produser, investor, dan distributor.', [['producers-lab', 'Producers Lab', 'Inkubasi kapasitas produser.', D.gallery[1]], ['pitching', 'Pitching Forum', 'Proyek fiksi panjang bertemu calon mitra.', null], ['talents-hub', 'Talents Hub', 'Ruang untuk talenta baru.', null], ['masterclass', 'Masterclass', 'Kelas intensif bersama praktisi.', D.gallery[1]], ['industry-talk', 'Industry Talk', 'Diskusi arah industri film.', null], ['networking-night', 'Networking Night', 'Malam jejaring.', null]]);
-  views.juri = () => simple('TAMU UNDANGAN', 'Juri, pembicara, dan mentor', 'Tamu undangan Jakarta Film Week 2027.', [['juri', 'Juri', 'Juri per penghargaan.', null], ['pembicara', 'Pembicara', 'Pembicara talks dan masterclass.', null], ['mentor', 'Mentor', 'Mentor program JFW Net.', null]]);
+  /* ---------- Tamu undangan: juri, pembicara, mentor ---------- */
+  views.juri = () => {
+    const T = D.tamu;
+    const TABS = [['juri', 'Juri', '/festival-film-guest/judges', 'Juri untuk tiap penghargaan Jakarta Film Week 2027.'], ['pembicara', 'Pembicara', '/festival-film-guest/speakers', 'Pembicara talks, masterclass, dan forum JFW Net.'], ['mentor', 'Mentor', '/festival-film-guest/mentors', 'Mentor Jakarta Film Fund dan program JFW Net, beserta moderator.']];
+    const tab = TABS.find((t) => location.pathname.startsWith(t[2])) || TABS[0];
+    const list = T[tab[0]];
+    const awName = (k) => (T.awards.find((a) => a[0] === k) || [])[1] || '';
+    const sub = (p) => [p.r, p.a && awName(p.a)].filter(Boolean).join(' · ');
+    const initials = (n) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+    const pic = (p, cls) => p.img ? `<img class="${cls}" src="${p.img}" alt="" loading="lazy">` : `<span class="${cls} noimg" aria-hidden="true">${esc(initials(p.n))}</span>`;
+    const q = new URLSearchParams(location.search);
+    let cat = tab[0] === 'juri' && T.awards.some((a) => a[0] === q.get('category')) ? q.get('category') : '';
+
+    const setUrl = (k, v) => { const u = new URL(location.href); v ? u.searchParams.set(k, v) : u.searchParams.delete(k); history.replaceState(null, '', u); };
+    const grid = () => {
+      const shown = list.filter((p) => !cat || p.a === cat);
+      return shown.map((p) => `<button class="guest" data-guest="${p.s}" aria-haspopup="dialog">${pic(p, 'gph')}<b>${esc(p.n)}</b><span class="small mut">${esc(sub(p))}</span></button>`).join('');
+    };
+    const chips = () => tab[0] !== 'juri' ? '' : `<div class="chips gchips" role="group" aria-label="Saring menurut penghargaan">${[['', 'Semua', list.length], ...T.awards.map(([k, n]) => [k, n, list.filter((p) => p.a === k).length])].map(([k, n, c]) => `<button class="chip" data-cat="${k}" aria-pressed="${k === cat}">${esc(n)} <span class="cnt">${c}</span></button>`).join('')}</div>`;
+
+    let lastFocus = null;
+    const open = (s) => {
+      const p = list.find((x) => x.s === s); if (!p) return;
+      lastFocus = document.activeElement;
+      const bio = p.bio ? p.bio.split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join('') : '<p class="mut">Profil lengkap menyusul.</p>';
+      const g = $('#gsheet');
+      g.innerHTML = `<div class="gs-panel" role="dialog" aria-modal="true" aria-labelledby="gs-name"><span class="gs-handle" aria-hidden="true"></span><button class="gs-x" data-gclose aria-label="Tutup profil">✕</button>
+        <div class="gs-head">${pic(p, 'gs-ph')}<div><h2 id="gs-name">${esc(p.n)}</h2><p class="gs-role">${esc(sub(p))}</p></div></div>
+        <div class="gs-bio">${bio}</div>${p.k.length ? `<h3 class="gs-k">Karya</h3><ul class="gs-list">${p.k.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}</div>`;
+      g.hidden = false; document.documentElement.classList.add('locked');
+      requestAnimationFrame(() => g.classList.add('open'));
+      $('.gs-x', g).focus(); setUrl('tamu', s);
+    };
+    const close = () => {
+      const g = $('#gsheet'); if (g.hidden) return;
+      g.classList.remove('open'); document.documentElement.classList.remove('locked'); setUrl('tamu', '');
+      setTimeout(() => { g.hidden = true; g.innerHTML = ''; }, 200);
+      if (lastFocus) lastFocus.focus();
+    };
+
+    setTimeout(() => {
+      const root = $('#app');
+      root.addEventListener('click', (e) => {
+        const c = e.target.closest('[data-cat]');
+        if (c) { cat = c.dataset.cat; setUrl('category', cat); $('.gchips').outerHTML = chips(); $('#ggrid').innerHTML = grid(); return; }
+        const b = e.target.closest('[data-guest]'); if (b) return open(b.dataset.guest);
+        if (e.target.closest('[data-gclose]') || e.target.id === 'gsheet') close();
+      });
+      document.addEventListener('keydown', (e) => {
+        const g = $('#gsheet'); if (g.hidden) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'Tab') { const f = [...g.querySelectorAll('button,a[href]')]; if (f.length === 1) { e.preventDefault(); f[0].focus(); } }
+      });
+      if (q.get('tamu')) open(q.get('tamu'));
+    });
+
+    return `<section class="phead ye"><div class="wrap"><span class="crumb">TAMU UNDANGAN / ${tab[1]}</span><h1>${tab[1]}</h1><p style="max-width:60ch">${tab[3]}</p>
+      <nav class="gtabs" aria-label="Tamu undangan">${TABS.map((t) => `<a href="${t[2]}" ${t === tab ? 'aria-current="page"' : ''}>${t[1]}</a>`).join('')}</nav></div></section>${balang('#000', '#FFD23F', 18)}
+      <section class="band"><div class="wrap">${chips()}<div id="ggrid" class="ggrid">${grid()}</div>
+      <p class="note" style="margin-top:28px">Daftar tamu Jakarta Film Week 2026 dari jakartafilmweek.com, dipakai sebagai contoh sampai tamu 2027 diumumkan.</p></div></section>
+      <div id="gsheet" class="gsheet" hidden></div>`;
+  };
   views.artikel = () => simple('MEDIA & PUBLIKASI', 'Kabar', 'Siaran press, artikel, feature, dan galeri foto.', [['siaran-press', 'Siaran Press', 'Rilis resmi festival.', D.gallery[2]], ['artikel', 'Artikel', 'Liputan dan ulasan program.', D.gallery[0]], ['feature', 'Feature', 'Cerita di balik film.', null], ['galeri', 'Galeri Foto', 'Foto dari setiap edisi.', D.gallery[3]]]);
 
   function render() {

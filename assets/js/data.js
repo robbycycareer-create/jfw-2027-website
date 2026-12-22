@@ -11,7 +11,7 @@ window.JFW = {
     ['TENTANG', [['Tentang festival', '/about'], ['Pengantar', '/about#pengantar'], ['Duta', '/about#duta'], ['Rekanan', '/about#rekanan'], ['Penyelenggara', '/about#penyelenggara'], ['Edisi sebelumnya', '/about#edisi']]],
     ['PROGRAM', [['Film', '/films'], ['Program', '/program'], ['Jakarta Film Fund', '/program/jakarta-film-fund-2026'], ['JFW360 × Vidio', '/program/jfw360-x-vidio'], ['Jakarta 500', '/jakarta-500']]],
     ['JFW NET—INDUSTRY PROGRAM', [['About', '/jfw-net'], ['Producers Lab', '/jfw-net#producers-lab'], ['Pitching Forum', '/jfw-net#pitching'], ['Talents Hub', '/jfw-net#talents-hub'], ['Masterclass', '/jfw-net#masterclass'], ['Industry Talk', '/jfw-net#industry-talk'], ['Networking Night', '/jfw-net#networking-night']]],
-    ['TAMU UNDANGAN', [['Juri', '/festival-film-guest/judges'], ['Pembicara', '/festival-film-guest/judges#pembicara'], ['Mentor', '/festival-film-guest/judges#mentor']]],
+    ['TAMU UNDANGAN', [['Juri', '/festival-film-guest/judges'], ['Pembicara', '/festival-film-guest/speakers'], ['Mentor', '/festival-film-guest/mentors']]],
     ['PANDUAN', [['Jadwal & Tiket', '/jadwal'], ['Peta & Lokasi', '/venue-location-map'], ['Katalog Program', '/about#katalog'], ['Merchandise', '/about#merchandise']]],
     ['MEDIA & PUBLIKASI', [['Siaran Press', '/article#siaran-press'], ['Artikel', '/article'], ['Feature', '/article#feature'], ['Galeri Foto', '/article#galeri']]]
   ],
