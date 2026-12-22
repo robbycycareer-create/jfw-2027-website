@@ -134,11 +134,12 @@ button{font:inherit;cursor:pointer}
 .sec-h a{font-weight:700}
 
 /* floating jadwalku bar */
-.jbar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:14px;background:var(--black);color:var(--white);padding:10px 10px 10px 12px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.3);width:min(560px,calc(100% - 24px))}
+/* Jadwalku: pil kecil di pojok kanan bawah */
+.jbar{position:fixed;right:24px;bottom:24px;z-index:60;display:none;align-items:center;gap:12px;background:var(--black);color:var(--white);padding:8px 8px 8px 20px;border-radius:30px;box-shadow:0 10px 26px rgba(0,0,0,.28);text-decoration:none;font-size:16px}
 .jbar.show{display:flex}
-.jbar .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--orange);color:var(--black);font-family:var(--display)}
-.jbar .btn{margin-left:auto;border-radius:30px}
-@media(max-width:1100px){.jbar{bottom:84px}}
+.jbar:hover{background:#222}
+.jbar .n{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:var(--orange);color:var(--black);font-weight:800;font-size:15px}
+@media(max-width:1100px){.jbar{right:16px;bottom:84px}}
 
 /* jadwalku list */
 .jk-day{display:flex;align-items:center;gap:14px;margin:30px 0 12px}
@@ -413,7 +414,10 @@ a.guest:hover b{text-decoration:underline}
 .hslide p{font-size:clamp(17px,1.6vw,22px);max-width:40ch;color:#ECECF0}
 .hkick{font-size:15px;font-weight:800;color:var(--orange)}
 .hslide .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-.hctl{position:absolute;left:0;right:0;bottom:36px;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.hctl{position:absolute;left:0;right:0;bottom:36px;z-index:2;display:flex;justify-content:flex-start;align-items:center;gap:28px}
+/* slide Jakarta 500: KV penuh ilustrasi, jadi judul lebih kecil dan latar lebih gelap */
+.hslide.kvslide::after{background:linear-gradient(0deg,rgba(0,0,0,.95) 12%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.25)),linear-gradient(90deg,rgba(0,0,0,.75),transparent 65%)}
+.hslide.kvslide h1{font-size:clamp(40px,6vw,84px);max-width:13ch;line-height:1}
 .hdots{display:flex;gap:10px}
 .hdots button{width:56px;height:5px;border:0;border-radius:3px;background:rgba(255,255,255,.45);padding:0}
 .hdots button[aria-current=true]{background:var(--orange)}
@@ -500,7 +504,4 @@ a.guest:hover b{text-decoration:underline}
 @media(max-width:640px){
   .countdown{gap:14px;padding:12px 16px}
   .countdown>div:first-child{flex-basis:100%}
-  .jbar{gap:10px;padding:8px}
-  .jbar .small{display:none}
-  .jbar .btn{padding:0 16px}
 }
