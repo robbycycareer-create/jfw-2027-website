@@ -292,6 +292,13 @@ html.locked{overflow:hidden}
   .frow .chips{flex-wrap:nowrap;overflow-x:auto;width:100%}
   .frow .chip{flex:none}
 }
+.fsyn{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.fposter{aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:var(--g1);display:grid;place-items:center;color:var(--mut);font-weight:700}
+.fposter img{width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){.fsyn{grid-template-columns:120px minmax(0,1fr);gap:16px}}
+.stills{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 10px;scroll-padding-inline:var(--pad)}
+.stills a{flex:none;scroll-snap-align:start}
+.stills img{height:clamp(180px,28vw,340px);width:auto;max-width:none;border-radius:12px;background:var(--g1)}
 .dir{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
 .dir img{width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--soft)}
 @media(max-width:520px){.dir{grid-template-columns:84px minmax(0,1fr)}.dir img{width:84px}}
