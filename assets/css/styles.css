@@ -337,6 +337,23 @@ a.guest:hover b{text-decoration:underline}
 .fwtabs a[aria-current]{background:var(--black);color:var(--white)}
 .fwtabs a .small{opacity:.75}
 @media(max-width:900px){.fwrap{grid-template-columns:minmax(0,1fr)}.fwtabs{position:static;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto}}
+/* halaman konten umum */
+.phero{width:100%;max-height:560px;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin-bottom:36px;background:var(--g1)}
+.pbody{max-width:none}
+.pbody>p,.pbody>.ph2,.pbody>.plist,.pbody>.pfig{max-width:72ch}
+.ph2{font-size:clamp(20px,2.2vw,26px);margin-top:18px}
+.plist{margin:0;padding-left:20px;display:grid;gap:6px}
+.pfig{margin:8px 0}
+.pfig img{border-radius:14px}
+.pfig figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.pbody .wide{margin:12px 0 8px}
+.pbody a:not(.btn):not(.evcard):not(.guest){color:var(--cobalt);font-weight:600}
+.ph-empty{display:block;aspect-ratio:16/9;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 24 L12 0 L24 24Z' fill='%23000'/%3E%3C/svg%3E") repeat-x left bottom/24px 24px}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.gal a{display:grid;gap:6px;text-decoration:none;color:inherit}
+.gal img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--g1)}
+.gal span{font-size:13px;color:var(--mut)}
 .stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:36px}
 .stats div{background:var(--black);color:var(--white);border-radius:16px;padding:18px}
 .stats b{display:block;font-family:var(--display);font-size:clamp(24px,2.6vw,34px);color:var(--orange)}
