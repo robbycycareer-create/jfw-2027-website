@@ -3,6 +3,10 @@
     "trailingSlash":  false,
     "rewrites":  [
                      {
+                         "source":  "/mood-match",
+                         "destination":  "/mood"
+                     },
+                     {
                          "source":  "/article",
                          "destination":  "/halaman"
                      },
