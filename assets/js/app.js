@@ -67,7 +67,7 @@
   const footer = `<footer class="ftr">${balang('#FD780F', '#000', 28)}<div class="wrap"><div><img src="${D.logo}" alt="Jakarta Film Week" style="height:56px"><p class="small" style="margin-top:16px;color:#C0C0C8">program@jakartafilmweek.com<br>industry@jakartafilmweek.com</p><p class="note" style="color:#8A8A95;margin-top:16px">Prototipe redesign. Jadwal dan beberapa data film masih contoh.</p></div>
     <div class="cols">${D.menu.map(([m, subs]) => `<div><h4>${m}</h4>${subs.slice(0, 4).map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div>`).join('')}</div></div></footer>
   <nav class="tabbar" aria-label="Navigasi cepat">${[['Beranda', '⌂', '/', 'home'], ['Film', '▣', '/films', 'films'], ['Jadwal', '☷', '/jadwal', 'jadwal'], ['Jadwalku', '✓', '/films/jadwalku', 'jadwalku']].map(([n, i, u, p]) => `<a href="${u}" class="${page === p || (p === 'jadwalku' && page === 'bagikan') ? 'on' : ''}"><span>${i}</span>${n}</a>`).join('')}</nav>
-  <div class="jbar" role="status"><span class="n" data-count>0</span><span><b>film di Jadwalku</b><br><span class="small" style="color:#A6A6B0">Tap + di poster untuk menambah</span></span><a class="btn btn-orange" href="/films/jadwalku">Lihat Jadwalku →</a></div>`;
+  <a class="jbar" href="/films/jadwalku" role="status" aria-live="polite"><b>Jadwalku</b><span class="n" data-count>0</span><span class="sr">film tersimpan, buka Jadwalku</span></a>`;
   document.body.insertAdjacentHTML('afterbegin', header);
   document.body.insertAdjacentHTML('beforeend', footer);
 
@@ -103,7 +103,7 @@
       const s = first(f);
       return { img: D.img(f.img), kick: `${(prog(f.program) || {}).name || ''}${s ? ' · ' + dayName(s.date) + ' Okt' : ''}`, title: f.title, text: lead(f.synopsis), actions: `${lblBtn(f.slug, 'big')}<a class="btn btn-ghostw" href="/film/${f.slug}">Lihat jadwal film</a>` };
     });
-    slides.push({ img: D.kv, kick: 'Jakarta 500 · 1527–2027', title: 'Lima abad Jakarta di layar lebar', text: 'Film-film tentang Jakarta dari 1900 sampai sekarang, dalam satu lini masa.', actions: `<a class="btn btn-yellow" href="/jakarta-500">Buka lini masa</a><a class="btn btn-ghostw" href="/jakarta-500/arsip">Arsip film Jakarta</a>` });
+    slides.unshift({ cls: 'kvslide', img: D.kv, kick: 'Jakarta 500 · 1527–2027', title: 'Lima abad Jakarta di layar lebar', text: 'Film-film tentang Jakarta dari 1900 sampai sekarang, dalam satu lini masa.', actions: `<a class="btn btn-yellow" href="/jakarta-500">Buka lini masa</a><a class="btn btn-ghostw" href="/jakarta-500/arsip">Arsip film Jakarta</a>` });
     /* 4. tayang di festival: film dengan poster, yang punya jadwal dulu */
     const posters = D.films.filter((f) => f.poster).sort((a, b) => (first(b) ? 1 : 0) - (first(a) ? 1 : 0)).slice(0, 12);
     /* 7. info baru nih */
@@ -128,7 +128,7 @@
     });
 
     return `<section class="hcar" aria-roledescription="carousel" aria-label="Sorotan festival">
-      ${slides.map((s, k) => `<div class="hslide ${k ? '' : 'on'}" role="group" aria-roledescription="slide" aria-label="${k + 1} dari ${slides.length}"><img src="${esc(s.img)}" alt="" ${k ? 'loading="lazy"' : ''}><div class="wrap"><span class="hkick">${esc(s.kick)}</span><h1>${esc(s.title)}</h1><p>${esc(s.text)}</p><div class="cta">${s.actions}</div></div></div>`).join('')}
+      ${slides.map((s, k) => `<div class="hslide ${s.cls || ''} ${k ? '' : 'on'}" role="group" aria-roledescription="slide" aria-label="${k + 1} dari ${slides.length}"><img src="${esc(s.img)}" alt="" ${k ? 'loading="lazy"' : ''}><div class="wrap"><span class="hkick">${esc(s.kick)}</span><h1>${esc(s.title)}</h1><p>${esc(s.text)}</p><div class="cta">${s.actions}</div></div></div>`).join('')}
       <div class="wrap hctl"><div class="hdots">${slides.map((_, k) => `<button data-slide="${k}" aria-label="Slide ${k + 1}"></button>`).join('')}</div><div class="harrows light"><button data-hdir="-1" aria-label="Slide sebelumnya">‹</button><button data-hdir="1" aria-label="Slide berikutnya">›</button></div></div>
     </section>${balang('#FD780F', '#000', 24)}
     <section class="band hquick"><div class="wrap">
