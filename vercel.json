@@ -1,24 +1,234 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/film/:slug", "destination": "/film" },
-    { "source": "/films/jadwalku", "destination": "/jadwalku" },
-    { "source": "/films/jadwalku/bagikan", "destination": "/bagikan" },
-    { "source": "/program/:slug", "destination": "/program-detail" },
-    { "source": "/jakarta-500/arsip", "destination": "/jakarta-500" },
-    { "source": "/venue-location-map", "destination": "/peta" },
-    { "source": "/about", "destination": "/tentang" },
-    { "source": "/about/:slug", "destination": "/tentang" },
-    { "source": "/festival-ambassador", "destination": "/tentang" },
-    { "source": "/previous-edition", "destination": "/tentang" },
-    { "source": "/jfw-net/:slug", "destination": "/jfw-net" },
-    { "source": "/festival-film-guest/judges", "destination": "/juri" },
-    { "source": "/festival-film-guest/speakers", "destination": "/juri" },
-    { "source": "/festival-film-guest/mentors", "destination": "/juri" },
-    { "source": "/article", "destination": "/artikel" }
-  ],
-  "redirects": [
-    { "source": "/audience/ticketing", "destination": "/jadwal", "permanent": true }
-  ]
+    "cleanUrls":  true,
+    "trailingSlash":  false,
+    "rewrites":  [
+                     {
+                         "source":  "/article",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/article/:slug",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/press-release",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/press-release/:slug",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/feature",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/feature/:slug",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/galleries",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/galleries/:slug",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/jakarta-film-fund",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/jakarta-film-fund/:slug",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/jfw360",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/jfw360/:slug",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/jfw360-film/:slug",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/fringe-events",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/events/:slug",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/event/:slug",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/catalogue",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/regulasi-tiket",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/jfw-net/story-development-session-what-makes-a-story-yours",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/jfw-net/industry-visit-vidio-super8mm",
+                         "destination":  "/halaman"
+                     },
+                     {
+                         "source":  "/film/:slug",
+                         "destination":  "/film"
+                     },
+                     {
+                         "source":  "/films/jadwalku",
+                         "destination":  "/jadwalku"
+                     },
+                     {
+                         "source":  "/films/jadwalku/bagikan",
+                         "destination":  "/bagikan"
+                     },
+                     {
+                         "source":  "/program/:slug",
+                         "destination":  "/program-detail"
+                     },
+                     {
+                         "source":  "/jakarta-500/arsip",
+                         "destination":  "/jakarta-500"
+                     },
+                     {
+                         "source":  "/venue-location-map",
+                         "destination":  "/peta"
+                     },
+                     {
+                         "source":  "/about",
+                         "destination":  "/tentang"
+                     },
+                     {
+                         "source":  "/about/:slug",
+                         "destination":  "/tentang"
+                     },
+                     {
+                         "source":  "/festival-ambassador",
+                         "destination":  "/tentang"
+                     },
+                     {
+                         "source":  "/previous-edition",
+                         "destination":  "/tentang"
+                     },
+                     {
+                         "source":  "/jfw-net/:slug",
+                         "destination":  "/jfw-net"
+                     },
+                     {
+                         "source":  "/festival-film-guest/judges",
+                         "destination":  "/juri"
+                     },
+                     {
+                         "source":  "/festival-film-guest/speakers",
+                         "destination":  "/juri"
+                     },
+                     {
+                         "source":  "/festival-film-guest/mentors",
+                         "destination":  "/juri"
+                     }
+                 ],
+    "redirects":  [
+                      {
+                          "source":  "/audience/ticketing",
+                          "destination":  "/jadwal",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/film",
+                          "destination":  "/films",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/tickets",
+                          "destination":  "/jadwal",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/tickets/:slug",
+                          "destination":  "/film/:slug",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/ticket-category/:slug",
+                          "destination":  "/venue-location-map",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw-net-category/festival-talks",
+                          "destination":  "/jfw-net/industry-talks",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw-net-category/industry-talks",
+                          "destination":  "/jfw-net/industry-talks",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw-net-category/masterclass",
+                          "destination":  "/jfw-net/master-class",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw-net-category/masterclass-directing",
+                          "destination":  "/jfw-net/master-class",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw-net-category/masterclass-martial-arts-fighting-choreo",
+                          "destination":  "/jfw-net/master-class",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw-net-category/masterclass-script-writing",
+                          "destination":  "/jfw-net/master-class",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw-net-category/networking-event",
+                          "destination":  "/jfw-net/networking-night",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw-net-category/pitching",
+                          "destination":  "/jfw-net/pitching",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw-net-category/producers-lab",
+                          "destination":  "/jfw-net/producers-lab",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw-net-category/talents-hub",
+                          "destination":  "/jfw-net/talents-hub",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw-net-category/talents-hub-session",
+                          "destination":  "/jfw-net/talents-hub",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jfw360-category/:slug",
+                          "destination":  "/jfw360",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/festival-film-guest",
+                          "destination":  "/festival-film-guest/judges",
+                          "permanent":  true
+                      }
+                  ]
 }
