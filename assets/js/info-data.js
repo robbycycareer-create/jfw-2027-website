@@ -37,6 +37,18 @@ window.JFW.info = {
 ]
 },
 {
+"slug": "direktur-jenderal-pengembangan-pemanfaatan-dan-pembinaan-kebudayaan-kementerian-kebudayaan-republik-indonesia-2",
+"title": "Direktur Jenderal Pengembangan, Pemanfaatan, dan Pembinaan Kebudayaan, Kementerian Kebudayaan RI",
+"name": "Ahmad Mahendra",
+"img": "https://jakartafilmweek.com/wp-content/uploads/2026/10/2560x1440-Ahmad-Mahendra.jpeg",
+"text": [
+"Jakarta Film Week (JFW) telah berperan penting dalam pertumbuhan ekosistem perfilman Indonesia. Melalui beragam program, festival ini menghadirkan ruang alternatif bagi penayangan film, memperkaya wacana dan diskursus perfilman, serta menjadi simpul pertemuan bagi pelaku film dari dalam dan luar negeri. Kehadiran JFW memperlihatkan bahwa keberlanjutan sebuah festival memiliki arti penting bagi penguatan ekosistem perfilman secara keseluruhan. Apresiasi kepada seluruh penyelenggara Jakarta Film Week atas konsistensi yang terjaga, sejak pertama kali diselenggarakan pada tahun 2021 hingga memasuki penyelenggaraan keenam pada tahun ini. Konsistensi tersebut turut membangun ruang tumbuh bagi sineas Indonesia, terutama generasi baru, untuk mengembangkan kapasitas, memperluas wawasan, dan menjangkau peluang di tingkat internasional.",
+"Mengusung tema “ENCOUNTER”, Jakarta Film Week 2026 mengingatkan kita bahwa setiap perjumpaan dapat membuka perspektif dan melahirkan kemungkinan baru. Dalam sinema, perjumpaan berlangsung antara film dan penontonnya, sekaligus antara cerita, budaya, dan pengalaman yang berbeda. Dari perjumpaan itulah kita dapat mengenali kekayaan kehidupan bangsa serta membangun dialog dengan masyarakat dunia. Kementerian Kebudayaan berkomitmen untuk terus memperkuat ekosistem perfilman Indonesia. Komitmen ini mencakup peningkatan kualitas karya film dan afirmasi pada pengayaan genre film, regenerasi talenta melalui trajektori yang terukur dan sistematis, serta penguatan literasi dan apresiasi publik melalui akses yang lebih luas terhadap keberagaman film.",
+"Kami juga terus mendukung sineas dan karya film Indonesia untuk berkiprah di dunia internasional, dengan memperkuat jejaring, membuka peluang kolaborasi, dan mendorong kehadiran dalam berbagai forum perfilman dunia. Kerja sama dengan Jakarta Film Week menjadi bagian penting dari upaya tersebut. Pertemuan antara pengembangan talenta, pertukaran pengetahuan, dan jejaring industri memungkinkan dukungan terhadap perfilman menjangkau berbagai kebutuhan yang saling berkaitan. Kami berharap kerja sama ini terus berlanjut dan memberikan 1 kesempatan yang semakin luas bagi sineas Indonesia untuk tumbuh bersama karya-karyanya. Pada akhirnya, kita ingin ekosistem perfilman Indonesia semakin memperoleh kepercayaan publik. Kepercayaan itu tumbuh melalui karya yang berkualitas, keberagaman cerita yang dekat dengan kehidupan masyarakat, serta ruang apresiasi yang terbuka dan berkelanjutan.",
+"Selaras dengan itu, kita berharap visibilitas sineas dan karya film Indonesia semakin kuat, sehingga kehadirannya semakin dikenal dan diakui di dunia internasional. Melalui film, kekayaan cerita, nilai, dan perspektif Indonesia dapat menjadi bagian dari percakapan dunia. Semoga Jakarta Film Week terus memperkuat perannya dalam mewujudkan cita-cita pemajuan kebudayaan, yaitu menjadikan kebudayaan Indonesia sebagai tonggak peradaban. Selamat atas penyelenggaraan Jakarta Film Week 2026. Semoga setiap perjumpaan melahirkan gagasan dan kolaborasi yang memperkaya masa depan perfilman Indonesia."
+]
+},
+{
 "slug": "foreword-by-the-jakarta-provincial-office",
 "title": "Kepala Dinas Pariwisata & Ekonomi Kreatif DKI Jakarta",
 "name": "Andhika Permata",
@@ -48,6 +60,51 @@ window.JFW.info = {
 "Kami berharap Jakarta Film Week 2026 dapat terus membuka ruang pertemuan dan kolaborasi, memperkuat ekosistem kreatif, serta membawa film Indonesia semakin dekat dengan penonton dan terhubung dengan dunia.",
 "Selamat menikmati Jakarta Film Week 2026.",
 "Semoga setiap pertemuan menjadi awal dari cerita dan karya baru."
+]
+},
+{
+"slug": "kata-pengantar-oleh-festival-board",
+"title": "Festival Board Jakarta Film Week",
+"name": "Ekky Imanjaya",
+"img": "https://jakartafilmweek.com/wp-content/uploads/2026/10/2560x1440-Ekky-Imanjaya.jpg",
+"text": [
+"Festival film bagi saya selalu tentang pertemuan. Pertemuan antara film dan penonton, pembuat film dan gagasan, juga antara orang-orang dengan latar dan pengalaman yang berbeda. Dari pertemuan-pertemuan itulah percakapan, kolaborasi, bahkan kemungkinan baru bisa muncul.",
+"Jakarta Film Week terus berusaha menjadi bagian dari perjalanan tersebut. Selain merayakan film, festival ini juga menjadi ruang bagi sineas dan pelaku industri untuk bertemu, berbagi pengalaman, menemukan jejaring, dan membuka jalan bagi karya-karya baru.",
+"Tahun ini, kami mengangkat tema “Encounters”. Tema ini terasa dekat dengan apa yang ingin kami hadirkan melalui festival: kesempatan untuk bertemu dengan cerita yang mungkin belum pernah kita dengar, perspektif yang mungkin berbeda dari kita, atau orang-orang yang kemudian menjadi bagian dari perjalanan kita di dunia film.",
+"Pada akhirnya, kita datang ke festival bukan hanya untuk menonton film. Kita datang untuk mengalami sesuatu bersama.",
+"Selamat datang di Jakarta Film Week 2026. Semoga festival ini mempertemukan kita dengan film-film, orang-orang, dan pengalaman yang akan kita ingat lebih lama."
+]
+},
+{
+"slug": "kata-pengantar-oleh-andhy-pulung",
+"title": "Festival Board Jakarta Film Week",
+"name": "Andhy Pulung",
+"img": "https://jakartafilmweek.com/wp-content/uploads/2026/10/2560x1440-Andhy-Pulung.jpg",
+"text": [
+"Jakarta Film Week hadir di tengah perubahan yang semakin cepat dalam perjalanan perfilman Indonesia. Pertumbuhan produksi, munculnya generasi filmmaker baru, berkembangnya teknologi, serta semakin terbukanya akses terhadap pengetahuan menunjukkan bahwa ekosistem film kita terus bergerak dan mencari bentuk barunya.",
+"Namun, perkembangan industri tidak hanya tentang seberapa banyak film yang kita produksi. Yang lebih penting adalah bagaimana pengetahuan, kesempatan, dan akses terhadap ekosistem dapat tumbuh secara lebih merata. Kita membutuhkan ruang untuk belajar, berdiskusi, menguji gagasan, berbagi pengalaman, sekaligus membangun jejaring yang memungkinkan talenta-talenta baru berkembang dan menemukan posisi mereka dalam industri.",
+"Dalam proses ini, ruang pendidikan perlu semakin dekat dengan ekosistem film. Kampus, sekolah film, komunitas belajar, dan berbagai ruang pendidikan tidak seharusnya berjalan sendiri di luar perkembangan industri. Ada kebutuhan untuk mempertemukan pengetahuan akademik dengan pengalaman praktik, mempertemukan mahasiswa dengan filmmaker dan pekerja film, serta membuka lebih banyak kesempatan bagi generasi muda untuk memahami bagaimana sebuah film benar-benar berkembang dari gagasan menjadi karya.",
+"Pertemuan antara pendidikan dan industri juga menjadi penting ketika kita menghadapi perubahan teknologi yang begitu cepat. Kita sedang memasuki era kecerdasan artifisial atau AI. Bagi saya, AI perlu dilihat sebagai tool development—sebuah alat yang dapat membantu filmmaker mengeksplorasi ide, mengembangkan proses kreatif, memperluas kemungkinan produksi, dan menemukan cara-cara baru dalam bekerja.",
+"Namun, teknologi tetap membutuhkan manusia yang memiliki pengetahuan, kepekaan, pengalaman, dan keberanian untuk menentukan apa yang ingin dikatakan melalui sebuah film. Karena itu, tantangan kita bukan hanya bagaimana menggunakan teknologi baru, tetapi bagaimana membangun literasi, kemampuan berpikir kritis, dan pengetahuan kreatif agar teknologi menjadi bagian dari perkembangan sinema Indonesia tanpa kehilangan karakter, konteks, dan nilai kemanusiaannya.",
+"Di sinilah festival film memiliki peran yang penting. Festival bukan hanya ruang untuk memutar dan merayakan film, tetapi juga ruang untuk bertukar pengetahuan, membaca perubahan, mempertemukan generasi, dan membangun ekosistem. Filmmaker, pekerja film, komunitas, institusi pendidikan, industri, teknologi, dan penonton perlu berada dalam percakapan yang sama.",
+"Jakarta Film Week 2026 saya harapkan dapat menjadi salah satu ruang pertemuan tersebut—ruang di mana film tidak hanya ditonton, tetapi juga dipelajari; di mana pengalaman industri dapat dibagikan kepada generasi berikutnya; dan di mana pendidikan, kreativitas, teknologi, serta kebutuhan industri dapat saling bertemu dan berkembang bersama.",
+"Karena membangun industri film bukan hanya tentang membuat lebih banyak film, tetapi tentang membangun manusia, pengetahuan, pendidikan, jejaring, dan ekosistem yang memungkinkan film-film berikutnya lahir dengan lebih baik.",
+"Selamat bertemu, berdiskusi, belajar, dan menemukan kemungkinan baru di Jakarta Film Week 2026."
+]
+},
+{
+"slug": "kata-pengantar-oleh-ekky-imanjaya",
+"title": "Festival Board Jakarta Film Week",
+"name": "Vivian Idris",
+"img": "https://jakartafilmweek.com/wp-content/uploads/2026/10/2560x1440-Vivian-Idris.jpg",
+"text": [
+"Jakarta Film Week tumbuh bersama perfilman Indonesia yang terus bergerak dan berubah. Setiap tahun, kita menyaksikan hadirnya cerita, talenta, dan perspektif baru. Namun sebuah ekosistem tidak tumbuh hanya karena semakin banyak karya tercipta. Ia tumbuh ketika ada ruang untuk bertemu, bertukar gagasan, saling menemukan, dan membuka kemungkinan baru.",
+"Tahun ini, Jakarta Film Week mengangkat tema “Encounters”. Sebuah tema yang mengingatkan kita bahwa perjalanan film selalu dibentuk oleh pertemuan: antara cerita dan penontonnya, antara talenta baru dan pengalaman, antara gagasan dan kesempatan, serta antara sinema Indonesia dan dunia.",
+"Tidak semua pertemuan menghasilkan sesuatu yang dapat langsung kita lihat. Terkadang ia dimulai dari sebuah percakapan, sebuah film yang mengubah cara pandang, atau perkenalan sederhana yang kemudian berkembang menjadi kolaborasi. Tetapi dari pertemuan-pertemuan semacam inilah sebuah ekosistem menjadi hidup.",
+"Dengan dukungan Pemerintah Provinsi DKI Jakarta serta para mitra, komunitas, dan pelaku industri, Jakarta Film Week ingin terus menjadi ruang bagi pertemuan tersebut—tempat film menemukan penontonnya, talenta menemukan kesempatan, dan perfilman Indonesia membangun hubungan yang semakin luas dengan dunia.",
+"Terima kasih kepada seluruh filmmaker, pelaku industri, komunitas, mitra, dan penonton yang telah menjadi bagian dari perjalanan ini.",
+"Selamat datang di Jakarta Film Week 2026.",
+"Mari bertemu, dan melihat ke mana film membawa kita."
 ]
 },
 {
@@ -67,6 +124,20 @@ window.JFW.info = {
 "Melalui ENCOUNTER, kami berharap Jakarta Film Week 2026 menjadi awal dari berbagai kemungkinan itu—bagi pembuat film, penonton, sinema Indonesia, dan bagi Jakarta yang terus tumbuh sebagai kota sinema yang terbuka kepada dunia.",
 "Selamat datang di Jakarta Film Week 2026.",
 "Mari berjumpa melalui sinema, dan membuka kemungkinan baru bersama."
+]
+},
+{
+"slug": "kata-pengantar-oleh-yuli-evina-bhara",
+"title": "Festival Board Jakarta Film Week",
+"name": "Yulia Evina Bhara",
+"img": "https://jakartafilmweek.com/wp-content/uploads/2026/10/860x483-KV-JFW.jpg",
+"text": [
+"Selamat datang di Jakarta Film Week 2026.",
+"Memasuki tahun keenam, Jakarta Film Week terus berkembang sebagai ruang untuk bertemu, berbagi, dan menemukan kemungkinan-kemungkinan baru dalam perfilman. Bagi kami, festival bukan hanya tentang film yang diputar, tetapi juga tentang orang-orang yang bertemu di dalamnya, gagasan yang dipertukarkan, dan jejaring yang terus tumbuh setelah festival berakhir.",
+"Tahun ini, melalui tema “Encounters”, kami ingin merayakan berbagai pertemuan yang menjadi bagian dari perjalanan sinema. Pertemuan antara filmmaker dan penonton, talenta baru dan pelaku industri, maupun berbagai cerita dan perspektif yang mungkin sebelumnya belum saling berjumpa.",
+"Jakarta Film Week juga terus membuka ruang bagi filmmaker untuk mengembangkan karya, memperluas jejaring, dan terhubung dengan ekosistem perfilman yang lebih luas, baik di Indonesia maupun di tingkat internasional.",
+"Kami percaya, dari sebuah pertemuan dapat lahir percakapan, kolaborasi, dan karya baru.",
+"Semoga Jakarta Film Week 2026 menjadi ruang bagi semua itu, dan membawa kita pada lebih banyak pertemuan yang berarti."
 ]
 }
 ],

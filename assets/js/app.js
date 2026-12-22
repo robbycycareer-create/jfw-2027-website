@@ -47,7 +47,8 @@
   window.JFWAPP.toast = toast; window.JFWAPP.balang = balang;
 
   /* ---------- layout ---------- */
-  const activeMenu = { films: 'PROGRAM', film: 'PROGRAM', program: 'PROGRAM', 'program-detail': 'PROGRAM', jadwal: 'PANDUAN', peta: 'PANDUAN', tentang: 'TENTANG', 'jfw-net': 'JFW NET—INDUSTRY PROGRAM', juri: 'TAMU UNDANGAN', artikel: 'MEDIA & PUBLIKASI' }[page];
+  const activeMenu = { films: 'PROGRAM', film: 'PROGRAM', program: 'PROGRAM', 'program-detail': 'PROGRAM', jadwal: 'PANDUAN', peta: 'PANDUAN', tentang: 'TENTANG', 'jfw-net': 'JFW NET—INDUSTRY PROGRAM', juri: 'TAMU UNDANGAN', artikel: 'MEDIA & PUBLIKASI' }[page] ||
+    (page === 'halaman' ? ({ 'Media & Publikasi': 'MEDIA & PUBLIKASI', Program: 'PROGRAM', Panduan: 'PANDUAN', 'JFW NET—INDUSTRY PROGRAM': 'JFW NET—INDUSTRY PROGRAM' }[((D.pages || {})[location.pathname.replace(/\/$/, '')] || { sec: location.pathname.startsWith('/galleries') ? 'Media & Publikasi' : '' }).sec]) : undefined);
   const dark = ['film'].includes(page);
   const header = `<header class="hdr ${dark ? 'dark' : ''}"><div class="wrap">
     <a class="logo" href="/" aria-label="Jakarta Film Week, beranda"><img src="${D.logo}" alt="Jakarta Film Week"></a>
@@ -174,7 +175,7 @@
         ${f.j500 ? `<a href="/jakarta-500#${encodeURIComponent(f.j500)}" class="panel" style="background:var(--cobalt);color:#fff;text-decoration:none;display:grid;gap:8px"><span class="badge" style="width:max-content">Jakarta 500</span><b style="font-size:20px">Ada di lini masa: era ${esc(f.j500)}</b><span style="color:var(--yellow);font-weight:700">Buka di lini masa →</span></a>` : ''}
         ${f.director ? `<div><h2 style="font-size:26px;margin-bottom:16px">Sutradara</h2><div class="dir">${f.dphoto ? `<img src="${esc(f.dphoto)}" alt="" loading="lazy">` : ''}<div><b style="font-size:19px">${esc(f.director)}</b>${f.dbio ? `<p class="mut" style="margin-top:8px;max-width:64ch">${esc(f.dbio)}</p>` : ''}</div></div></div>` : ''}
       </div><aside class="panel sticky"><h3 style="margin-bottom:16px">Jadwal pemutaran</h3>${ss.map((s) => { const v = venue(s.v); return `<div class="sess"><div><div class="when">${dayName(s.date)} · ${s.time.replace(':', '.')}</div><div class="small mut"><a href="/venue-location-map#venue-${v.n}">${v.name}</a> · ${esc(s.studio)}</div></div><div style="display:flex;gap:8px;align-items:center">${addSessBtn(s.id)}${ticket(s)}</div></div>`; }).join('') || `<p class="mut">${ps.some((x) => /jfw360|vidio/.test(x.slug)) ? 'Film ini tayang daring lewat JFW360 dan Vidio.' : 'Jadwal menyusul.'}</p>`}<p class="note" style="margin-top:8px">Tiket dijual di TIX.id, dibuka di tab baru.</p></aside></div></section>
-      ${(f.stills || []).length ? `<section class="band" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>Foto still</h2><span class="small mut">${f.stills.length} foto · geser untuk melihat</span></div></div><div class="stills" tabindex="0" aria-label="Foto still ${esc(f.title)}">${f.stills.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div></section>` : ''}
+      ${(f.stills || []).length ? `<section class="band" style="padding-top:0"><div class="stills" tabindex="0" aria-label="Foto still ${esc(f.title)}">${f.stills.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div></section>` : ''}
       ${related.length ? `<section class="band" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>Film lain di program ini</h2><a href="/program/${p.slug}">Semua film ${esc(p.name)} →</a></div><div class="grid">${related.map(filmCard).join('')}</div></div></section>` : ''}`;
   };
 
@@ -188,7 +189,7 @@
     };
     window.JFWAPP.rerender = draw;
     setTimeout(() => { $('#days').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (b) { day = b.dataset.day; draw(); } }); $('#ven').addEventListener('change', (e) => { ven = e.target.value; draw(); }); draw(); });
-    return `<section class="phead co"><div class="wrap"><span class="crumb">PANDUAN / Jadwal & Tiket</span><h1>Jadwal festival</h1><p style="color:#E6E8FF">${D.festival.dates} · 5 venue</p>
+    return `<section class="phead co"><div class="wrap"><span class="crumb">PANDUAN / Jadwal & Tiket</span><h1>Jadwal festival</h1><p style="color:#E6E8FF">${D.festival.dates} · 5 venue · <a href="/regulasi-tiket" style="color:var(--yellow);font-weight:700">Regulasi tiket</a></p>
       <div class="chips" id="days"></div><div class="filters"><select id="ven" class="search" aria-label="Venue"><option value="">Semua venue</option>${D.venues.map((v) => `<option value="${v.id}" ${v.id === ven ? 'selected' : ''}>${v.name}</option>`).join('')}</select></div></div></section>${balang('#FD780F', '#1F3BFF', 24)}
       <section class="band light"><div class="wrap" id="rows"></div></section>`;
   };
@@ -271,10 +272,12 @@
     if (sec) {
       document.title = sec.name + ' · JFW Net · Jakarta Film Week 2027';
       const evs = sec.events ? N.events.filter((e) => e.kind === sec.events) : [];
+      const EXTRA = { 'talents-hub': ['/jfw-net/story-development-session-what-makes-a-story-yours'], 'industry-talks': ['/jfw-net/industry-visit-vidio-super8mm'] }[slug] || [];
+      const extra = EXTRA.filter((u) => D.pages && D.pages[u]).map((u) => pageCard({ t: D.pages[u].title, url: u, img: D.pages[u].hero, k: sec.name }));
       return head(sec.name, sec.name, '') + subnav(NAV, path, 'JFW Net') +
         `<section class="band"><div class="wrap"><div class="prose">${paras(sec.text)}</div>
         ${(sec.groups || []).map(([label, ps]) => `<div class="sec-h" style="margin-top:48px"><h2>${esc(label)}</h2><span class="small mut">${ps.length}</span></div>${'by' in (ps[0] || {}) ? `<div class="ggrid">${ps.map((p) => `<div class="guest"><img class="gph proj" src="${esc(p.img)}" alt="" loading="lazy"><b>${esc(p.n)}</b>${p.by ? `<span class="small mut">${esc(p.by)}</span>` : ''}</div>`).join('')}</div>` : `<div class="ggrid">${ps.map(person).join('')}</div>`}`).join('')}
-        ${evs.length ? `<div class="sec-h" style="margin-top:48px"><h2>Sesi</h2></div><div class="evgrid light">${evs.map(evCard).join('')}</div>` : ''}
+        ${evs.length || extra.length ? `<div class="sec-h" style="margin-top:48px"><h2>Sesi</h2></div><div class="evgrid light">${evs.map(evCard).join('')}${extra.join('')}</div>` : ''}
         ${sec.logos && sec.logos.length ? `<div class="sec-h" style="margin-top:48px"><h2>Mitra</h2></div>${logos(sec.logos)}` : ''}${note}</div></section>`;
     }
     const e = N.events.find((x) => x.slug === slug);
@@ -292,11 +295,68 @@
       ${others.length ? `<section class="band" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>Sesi ${esc(kind.name)} lainnya</h2></div><div class="evgrid light">${others.map(evCard).join('')}</div></div></section>` : ''}`;
   };
 
+  /* ---------- Halaman konten umum: Media, JFF, JFW360, Fringe, Katalog, Regulasi ---------- */
+  const LIVE = 'https://jakartafilmweek.com';
+  const ROUTES = /^\/($|films$|jadwal$|program(\/|$)|jakarta-500|venue-location-map$|about(\/|$)|festival-ambassador$|previous-edition$|festival-film-guest\/|jfw-net(\/(producers-lab|pitching|talents-hub|master-class|industry-talks|networking-night)$|$))/;
+  const linkTo = (u) => {
+    if (!u) return { href: '', ext: false };
+    if (/^https?:/.test(u)) return { href: u, ext: true };
+    const p = u.split('?')[0].split('#')[0];
+    const ok = (D.pages && D.pages[p]) || ROUTES.test(p) || (p.startsWith('/film/') && film(p.slice(6))) || (p.startsWith('/jfw-net/') && D.info && D.info.net.events.some((e) => '/jfw-net/' + e.slug === p)) || p === '/galleries/gallery-details';
+    return ok ? { href: u, ext: false } : { href: LIVE + u, ext: true };
+  };
+  const aTag = (u, inner, cls = '') => { const l = linkTo(u); return l.href ? `<a class="${cls}" href="${esc(l.href)}"${l.ext ? ' target="_blank" rel="noopener"' : ''}>${inner}${l.ext && !cls ? ' ↗' : ''}</a>` : `<div class="${cls}">${inner}</div>`; };
+  const pageCard = (c) => { const l = linkTo(c.url); return aTag(c.url, `${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : '<span class="ph-empty"></span>'}<div>${c.k ? `<span class="small" style="color:var(--orange);font-weight:700">${esc(c.k === 'film' ? 'Film' : c.k)}${l.ext ? ' ↗' : ''}</span>` : ''}<b>${esc(c.t)}</b>${c.m ? `<span class="small mut">${esc(c.m)}</span>` : ''}${c.d ? `<span class="small mut clamp3">${esc(c.d)}</span>` : ''}</div>`, 'evcard'); };
+  const renderBlocks = (bs) => {
+    let html = '', list = [];
+    const flushList = () => { if (list.length) { html += `<ul class="plist">${list.join('')}</ul>`; list = []; } };
+    bs.forEach((b) => {
+      if (b[0] !== 'li') flushList();
+      if (b[0] === 'p') html += `<p>${b[2] ? aTag(b[2], esc(b[1])) : esc(b[1])}</p>`;
+      else if (b[0] === 'h') html += `<h2 class="ph2">${esc(b[1])}</h2>`;
+      else if (b[0] === 'li') list.push(`<li>${b[2] ? aTag(b[2], esc(b[1])) : esc(b[1])}</li>`);
+      else if (b[0] === 'img') html += `<figure class="pfig"><img src="${esc(b[1])}" alt="" loading="lazy">${b[2] ? `<figcaption>${esc(b[2])}</figcaption>` : ''}</figure>`;
+      else if (b[0] === 'btn') html += `<p>${aTag(b[2], esc(b[1]), 'btn btn-black btn-sm')}</p>`;
+      else if (b[0] === 'cards') html += `<div class="evgrid light wide">${b[1].map(pageCard).join('')}</div>`;
+      else if (b[0] === 'people') html += `<div class="ggrid wide">${b[1].map(person).join('')}</div>`;
+      else if (b[0] === 'gallery') html += `<div class="gal wide">${b[1].map(([u, c]) => `<a href="${esc(u.replace(/-\d+x\d+(\.\w+)$/, '$1'))}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(c || '')}" loading="lazy">${c ? `<span>${esc(c)}</span>` : ''}</a>`).join('')}</div>`;
+    });
+    flushList();
+    return html;
+  };
+
+  views.halaman = () => {
+    let path = location.pathname.replace(/\/$/, '');
+    const P = D.pages || {};
+    let pg = P[path];
+    if (path === '/galleries/gallery-details') {
+      const y = new URLSearchParams(location.search).get('y') || '2026'; const g = P['/galleries']; const bs = g.blocks; const i = bs.findIndex((b) => b[0] === 'h' && b[1].endsWith(y));
+      pg = { ...g, title: 'Galeri Jakarta Film Week ' + y, blocks: i < 0 ? [] : bs.slice(i + 1, i + 2).concat([['btn', 'Semua galeri', '/galleries']]) };
+    }
+    if (!pg) return notFound('Halaman', '/', 'Kembali ke beranda');
+    document.title = pg.title + ' · Jakarta Film Week 2027';
+    const listPath = '/' + path.split('/')[1];
+    const isMediaDetail = ['/article', '/press-release', '/feature'].includes(listPath) && path !== listPath;
+    const kids = pg.subnav.filter(([, u]) => u !== path && u !== listPath && P[u]);
+    const isRoot = pg.secUrl === path || (P[listPath] && listPath === path);
+    const hasCards = pg.blocks.some((b) => b[0] === 'cards');
+    const more = isMediaDetail ? (P[listPath].blocks.find((b) => b[0] === 'cards') || [0, []])[1].filter((c) => c.url !== path).slice(0, 3) : [];
+    const listName = P[listPath] ? P[listPath].title : pg.sec;
+    const crumb = `<a href="${pg.secUrl || listPath}">${esc(pg.sec)}</a>${path !== listPath && P[listPath] ? ` / <a href="${listPath}">${esc(listName)}</a>` : ''}`;
+    return `<section class="phead ${pg.sec === 'Program' ? 'or' : ''}"><div class="wrap"><span class="crumb">${crumb}</span><h1 style="font-size:clamp(30px,4.6vw,58px);max-width:22ch">${esc(pg.title)}</h1>${pg.date ? `<p style="opacity:.8">${esc(pg.date)}</p>` : ''}</div></section>
+      ${pg.subnav.length ? subnav(pg.subnav.map(([n, u]) => [u, n]), pg.subnav.some(([, u]) => u === path) ? path : listPath, pg.title) : ''}
+      <section class="band"><div class="wrap">${pg.hero ? `<img class="phero" src="${esc(pg.hero)}" alt="" loading="lazy">` : ''}
+        <div class="prose pbody">${renderBlocks(pg.blocks) || '<p class="mut">Detail menyusul.</p>'}</div>
+        ${isRoot && !hasCards && kids.length ? `<div class="evgrid light" style="margin-top:32px">${kids.map(([n, u]) => pageCard({ t: n, url: u, img: P[u].hero || ((P[u].blocks.find((b) => b[0] === 'cards') || [0, [{}]])[1][0].img) || '', k: pg.title })).join('')}</div>` : ''}
+        ${more.length ? `<div class="sec-h" style="margin-top:56px"><h2>${esc(listName)} lainnya</h2><a href="${listPath}">Semua ${esc(listName.toLowerCase())} →</a></div><div class="evgrid light">${more.map(pageCard).join('')}</div>` : ''}
+        <p class="note" style="margin-top:36px">Isi dari Jakarta Film Week 2026 di jakartafilmweek.com, dipakai sebagai contoh. <a href="${esc(pg.src)}" target="_blank" rel="noopener">Lihat versi asli ↗</a></p></div></section>`;
+  };
+
   /* ---------- Tentang ---------- */
   views.tentang = () => {
     const A = D.info.about; const path = location.pathname.replace(/\/$/, '') || '/about';
-    const FW = A.forewords;
-    const NAV = [['/about', 'Tentang festival'], ['/about/' + FW[1].slug, 'Pengantar'], ['/festival-ambassador', 'Duta'], ['/about/partners', 'Rekanan'], ['/about/organizer-team', 'Penyelenggara'], ['/previous-edition', 'Edisi sebelumnya']];
+    const FW = A.forewords; const FWK = FW.find((f) => f.slug === 'foreword-by-the-jakarta-provincial-office') || FW[0];
+    const NAV = [['/about', 'Tentang festival'], ['/about/' + FWK.slug, 'Pengantar'], ['/festival-ambassador', 'Duta'], ['/about/partners', 'Rekanan'], ['/about/organizer-team', 'Penyelenggara'], ['/previous-edition', 'Edisi sebelumnya']];
     const head = (title, sub) => `<section class="phead or"><div class="wrap"><span class="crumb"><a href="/about">TENTANG</a>${title !== 'Tentang Jakarta Film Week' ? ' / ' + esc(title) : ''}</span><h1>${esc(title)}</h1>${sub ? `<p style="max-width:62ch">${esc(sub)}</p>` : ''}</div></section>${balang('#000', '#FD780F', 18)}`;
     const nav = (cur) => subnav(NAV, cur, 'Tentang');
     const note = (t) => `<p class="note" style="margin-top:32px">${t || 'Isi dari Jakarta Film Week 2026 di jakartafilmweek.com, dipakai sebagai contoh.'}</p>`;
@@ -304,7 +364,7 @@
 
     if (path === '/about') {
       document.title = 'Tentang · Jakarta Film Week 2027';
-      const cards = [['/about/' + FW[1].slug, 'Kata pengantar', `${FW.length} sambutan untuk festival.`], ['/festival-ambassador', 'Duta festival', `${A.ambassador.name} dan duta dari edisi sebelumnya.`], ['/about/partners', 'Rekanan', 'Lembaga dan mitra yang mendukung festival.'], ['/about/organizer-team', 'Penyelenggara', 'Komite dan kru festival.'], ['/previous-edition', 'Edisi sebelumnya', `${A.editions.length} edisi, 2021 sampai 2025.`], ['/jfw-net', 'JFW Net', 'Program industri festival.']];
+      const cards = [['/about/' + FWK.slug, 'Kata pengantar', `${FW.length} sambutan untuk festival.`], ['/festival-ambassador', 'Duta festival', `${A.ambassador.name} dan duta dari edisi sebelumnya.`], ['/about/partners', 'Rekanan', 'Lembaga dan mitra yang mendukung festival.'], ['/about/organizer-team', 'Penyelenggara', 'Komite dan kru festival.'], ['/previous-edition', 'Edisi sebelumnya', `${A.editions.length} edisi, 2021 sampai 2025.`], ['/jfw-net', 'JFW Net', 'Program industri festival.']];
       return head('Tentang Jakarta Film Week', 'Festival film internasional Jakarta.') + nav('/about') +
         `<section class="band"><div class="wrap split"><div class="prose">${paras(A.intro)}</div><img src="${esc(A.kv)}" alt="" style="border-radius:20px" loading="lazy"></div></section>
         <section class="band" style="background:var(--cobalt);color:#fff"><div class="wrap split"><div><span class="badge">Tema 2026</span><h2 style="font-size:clamp(40px,6vw,80px);margin:14px 0 18px;color:var(--yellow)">${esc(A.theme.name)}</h2><div class="prose" style="color:#E6E8FF">${paras(A.theme.text)}</div></div><img src="${esc(A.theme.img)}" alt="" style="border-radius:20px" loading="lazy"></div></section>
@@ -315,7 +375,7 @@
     }
     if (fw) {
       document.title = 'Kata Pengantar · Jakarta Film Week 2027';
-      return head('Kata pengantar', '') + nav('/about/' + FW[1].slug) +
+      return head('Kata pengantar', '') + nav('/about/' + FWK.slug) +
         `<section class="band"><div class="wrap fwrap"><nav class="fwtabs" aria-label="Kata pengantar">${FW.map((f) => `<a href="/about/${f.slug}" ${f === fw ? 'aria-current="page"' : ''}><b>${esc(f.name)}</b><span class="small">${esc(f.title)}</span></a>`).join('')}</nav>
         <article><img src="${esc(fw.img)}" alt="" style="border-radius:20px;aspect-ratio:16/9;object-fit:cover;width:100%" loading="lazy"><h2 style="margin:24px 0 4px">${esc(fw.name)}</h2><p class="mut" style="margin-bottom:20px">${esc(fw.title)}</p><div class="prose">${paras(fw.text)}</div>${note()}</article></div></section>`;
     }

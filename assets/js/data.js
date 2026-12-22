@@ -9,11 +9,11 @@ window.JFW = {
 
   menu: [
     ['TENTANG', [['Tentang festival', '/about'], ['Pengantar', '/about/foreword-by-the-jakarta-provincial-office'], ['Duta', '/festival-ambassador'], ['Rekanan', '/about/partners'], ['Penyelenggara', '/about/organizer-team'], ['Edisi sebelumnya', '/previous-edition']]],
-    ['PROGRAM', [['Film', '/films'], ['Program', '/program'], ['Jakarta Film Fund', '/program/jakarta-film-fund-2026'], ['JFW360', '/program/jfw360'], ['Jakarta 500', '/jakarta-500']]],
+    ['PROGRAM', [['Jakarta Film Fund', '/jakarta-film-fund'], ['Jakarta Film Submission', '/jakarta-film-fund/jakarta-film-fund-regulation'], ['Film', '/films'], ['Fringe Event', '/fringe-events'], ['JFW360', '/jfw360'], ['JFW360 – Film', '/jfw360-film/jfw360-x-vidio']]],
     ['JFW NET—INDUSTRY PROGRAM', [['About', '/jfw-net'], ['Producers Lab', '/jfw-net/producers-lab'], ['Pitching Forum', '/jfw-net/pitching'], ['Talents Hub', '/jfw-net/talents-hub'], ['Masterclass', '/jfw-net/master-class'], ['Industry Talk', '/jfw-net/industry-talks'], ['Networking Night', '/jfw-net/networking-night']]],
     ['TAMU UNDANGAN', [['Juri', '/festival-film-guest/judges'], ['Pembicara', '/festival-film-guest/speakers'], ['Mentor', '/festival-film-guest/mentors']]],
-    ['PANDUAN', [['Jadwal & Tiket', '/jadwal'], ['Peta & Lokasi', '/venue-location-map'], ['Katalog Program', '/about#katalog'], ['Merchandise', '/about#merchandise']]],
-    ['MEDIA & PUBLIKASI', [['Siaran Press', '/article#siaran-press'], ['Artikel', '/article'], ['Feature', '/article#feature'], ['Galeri Foto', '/article#galeri']]]
+    ['PANDUAN', [['Jadwal & Tiket', '/jadwal'], ['Peta & Lokasi', '/venue-location-map'], ['Katalog Program', '/catalogue'], ['Merchandise', '/about#merchandise']]],
+    ['MEDIA & PUBLIKASI', [['Siaran Press', '/press-release'], ['Artikel', '/article'], ['Feature', '/feature'], ['Galeri Foto', '/galleries']]]
   ],
 
   groups: [["kompetisi", "Kompetisi"], ["seleksi", "Seleksi resmi"], ["spesial", "Program spesial"], ["internasional", "Sinema dunia"], ["kolaborasi", "Kolaborasi & JFW360"]],
