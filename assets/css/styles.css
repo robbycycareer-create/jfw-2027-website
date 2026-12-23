@@ -505,3 +505,108 @@ a.guest:hover b{text-decoration:underline}
   .countdown{gap:14px;padding:12px 16px}
   .countdown>div:first-child{flex-basis:100%}
 }
+
+/* ===== HP: skala font fluid + tinggi per layar =====
+   Acuan: teks badan 15–16px (iOS 17pt, web 16px), judul halaman 26–32px, judul besar maks. ~34px.
+   Ukuran ikut lebar layar lewat clamp(); kartu utama ikut tinggi layar lewat --vh (100svh). */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{color:var(--black)} /* Safari iOS memberi warna biru ke tombol tanpa warna */
+:root{--vh:100vh}
+@supports(height:100svh){:root{--vh:100svh}}
+@media(max-width:760px){
+  :root{--hdr:60px;--tab:58px}
+  html{scroll-padding-top:72px}
+  body{font-size:clamp(15px,14px + .25vw,16px);line-height:1.5}
+  h1{font-size:clamp(26px,7.2vw,32px);line-height:1.08}
+  h2{font-size:clamp(20px,5.4vw,24px)}
+  h3{font-size:clamp(16px,4.3vw,18px)}
+  /* judul yang ukurannya ditulis langsung di HTML (Sinopsis, Sutradara, dll.) */
+  [style*="font-size:24px"],[style*="font-size:26px"],[style*="font-size:28px"]{font-size:clamp(20px,5.4vw,24px)!important}
+  [style*="font-size:19px"],[style*="font-size:20px"]{font-size:17px!important}
+  .small{font-size:13px}
+  .note{font-size:12px}
+  .band{padding-block:28px}
+  .phead .wrap{padding-block:22px;gap:8px}
+  .crumb{font-size:13px}
+  .hero p.lead{font-size:16px}
+  /* header, tab bar, Jadwalku */
+  .hdr .wrap{height:var(--hdr);gap:12px}
+  .logo img{height:34px}
+  .menu-btn{font-size:22px}
+  .subnav{top:var(--hdr)}
+  .subnav a{font-size:14px;padding:11px 0 9px}
+  .tabbar{padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+  .tabbar a{min-height:46px;font-size:11px}
+  .tabbar a span{font-size:18px}
+  .jbar{right:12px;bottom:calc(var(--tab) + 12px + env(safe-area-inset-bottom));gap:8px;padding:5px 5px 5px 14px;font-size:14px}
+  .jbar .n{min-width:28px;height:28px;font-size:13px}
+  /* kontrol */
+  .btn{min-height:44px;padding:0 18px;font-size:15px}
+  .btn-sm{min-height:36px;padding:0 14px;font-size:13px}
+  .chip{min-height:34px;padding:0 13px;font-size:13px}
+  .search{min-height:44px}
+  .sec-h{margin-bottom:14px}
+  .day{padding:8px 6px}.day b{font-size:15px}.day small{font-size:12px}
+  .fbar .wrap{padding-block:16px}
+  /* beranda: hero pas satu layar */
+  .hcar{height:clamp(440px,calc(var(--vh) - var(--hdr) - var(--tab)),640px);min-height:0}
+  .hslide h1{font-size:clamp(30px,9vw,40px)}
+  .hslide.kvslide h1{font-size:clamp(26px,7.6vw,34px)}
+  .hslide p{font-size:15px}
+  .hkick{font-size:13px}
+  .hslide .wrap{padding-bottom:56px}
+  .qt{min-height:88px}.qt b{font-size:16px}
+  .pb b{font-size:20px}.pb div{left:18px;right:18px;bottom:16px;gap:8px}
+  .hmood .wrap{padding-block:28px}
+  .hnt{font-size:17px}.tct{font-size:16px}
+  .set img{height:40px}
+  /* daftar film: dua kolom */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .card{gap:6px}
+  .card h3{font-size:15px;line-height:1.25}
+  .card p,.card .small{font-size:13px}
+  .card .add{width:36px;height:36px;font-size:18px;right:8px;top:8px}
+  .card .badge{left:8px;top:10px;font-size:11px;padding:3px 9px}
+  .add{width:40px;height:40px;font-size:20px}
+  /* detail film */
+  .fhero .bg{aspect-ratio:4/3}
+  .fhero .wrap{margin-top:-96px;padding-bottom:24px;gap:12px}
+  .fhero h1{font-size:clamp(28px,8vw,36px)}
+  .fsyn{grid-template-columns:96px minmax(0,1fr);gap:14px}
+  .fposter{border-radius:12px}
+  .sess{padding:12px 14px}.sess .when{font-size:17px}
+  .stills img{height:150px}
+  .dir{grid-template-columns:72px minmax(0,1fr);gap:14px}.dir img{width:72px}
+  /* jadwal & jadwalku */
+  .row{padding:12px 14px}.row .t{font-size:16px}.row h3{font-size:15px}
+  .jk-day{margin:22px 0 10px}
+  .jk-row .ttl{font-size:14px}
+  /* mood match: kartu + tombol pas satu layar */
+  .mmprog{margin-bottom:8px}
+  .mmcard{border-radius:20px}
+  .mmcard img{aspect-ratio:auto;height:clamp(120px,calc(var(--vh)*.24),230px)}
+  .mmbody{gap:4px;padding:12px 16px 14px}
+  .mmbody h2{font-size:clamp(18px,5vw,22px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mmbody .clamp3{-webkit-line-clamp:2;font-size:14px}
+  .mmacts{gap:24px;margin:12px 0 4px}
+  .mmbtn{width:60px;height:60px;font-size:20px}
+  .mmbtn span{font-size:10px}
+  #mmstage>p:last-child{display:none}
+  /* bagikan: kartu story selalu muat di layar */
+  #story{width:min(340px,80vw,calc((var(--vh) - 330px)*9/16));min-width:200px;border-radius:16px}
+  .share-acts .btn{font-size:14px}
+  /* info, footer */
+  .ncard{padding:18px}.ncard b{font-size:18px}
+  .evcard b{font-size:16px}
+  .ftr .wrap{padding-block:36px;gap:24px}
+}
+/* HP layar pendek (iPhone SE, mini, Safari dengan toolbar penuh) */
+@media(max-width:760px) and (max-height:620px){
+  .mmcard img{height:88px}
+  .mmbody{padding:10px 14px 12px}
+  .mmbody .clamp3{-webkit-line-clamp:1}
+  .mmacts{margin:8px 0 2px}
+  .mmbtn{width:54px;height:54px;font-size:18px}
+  .hcar{height:clamp(400px,calc(var(--vh) - var(--hdr) - var(--tab)),560px)}
+  .hslide p{-webkit-line-clamp:1}
+}
